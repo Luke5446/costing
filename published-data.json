@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-01",
- "publishedTS": "2026-12-01T10:29:04.932Z",
+ "publishedTS": "2026-12-01T10:43:39.773Z",
  "qSeq": 39,
  "srSeq": 22,
  "prodSeq": {
@@ -4833,7 +4833,7 @@
     },
     {
      "code": "black 19mm",
-     "desc": "BLACK OH NON TANGLE TAPE TIE 25MM",
+     "desc": "black 18mm non tangle tape AWAIT CODE",
      "qty": "2",
      "cost": "0.25171"
     },
@@ -4888,12 +4888,12 @@
     {
      "label": "Slant pocket  Top Height x Width",
      "value": "13.5",
-     "value2": "10"
+     "value2": "9.5"
     },
     {
      "label": "Bellow pocket Height x Width",
-     "value": "19",
-     "value2": "30"
+     "value": "19.5",
+     "value2": "29.5"
     }
    ],
    "mfg": "Double turn side seam and hem and topstitch 12mm. Insert labels right side seam as worn 15cm down from top cut edge.\nDouble turn top of apron 1cm+5cm and topstitch at 5cm\nHem bellow pocket. Double turn 1cm + 3cm and stitch at 3cm\nUse marker for position of pocket. Top of pocket to be 9cm down from finished top of apron and central to width of apron.  Mark for centre and sides- top and bottom\nPress 1cm all round pocket.\nFold pocket in half and crease centre line. Set centre crease line to centre mark on apron and twin needle down centre of pocket. Set 1 row at each side of centre line.\nTwin needle each side of pocket.\nSet lower edge of pocket.  Set pleat at each side of pocket and at centre- centre pleats fall to centre. Twin needle base of pocket.\nSet pocket hem of slant pocket.- double turn 1cm.\nSet pocket to right side of apron as worn.  Set 26cm up from finished hem and 9cm in from right side seam as worn.\nMake waist ties from non tangle ties.  Turn under end by 1cm to neaten and then fold over 10cm and stitch down to secure 2 rows 6mm apart.",
@@ -5152,7 +5152,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-01T10:27:04.836Z",
+   "savedAt": "2026-12-01T10:41:38.856Z",
    "threadOwn": false,
    "weightG": "",
    "chgRef": "",
@@ -9081,6 +9081,13 @@
   }
  ],
  "trimsList": [
+  {
+   "code": "Plain black non-tangle tape ties",
+   "name": "Ties & straps",
+   "cost": 6,
+   "unit": "6",
+   "supplier": "Black 18mm p/e apron tape cut to 1 mtr lengths"
+  },
   {
    "code": "Large Bronze cap 15mm",
    "name": "Studs",
