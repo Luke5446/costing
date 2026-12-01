@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-01",
- "publishedTS": "2026-12-01T10:13:35.542Z",
+ "publishedTS": "2026-12-01T10:22:25.898Z",
  "qSeq": 39,
  "srSeq": 22,
  "prodSeq": {
@@ -4803,7 +4803,7 @@
    "ref": "SR0011",
    "status": "sampling",
    "created": "2026-09-30",
-   "due": "2026-10-14",
+   "due": "2026-12-15",
    "customer": "Hawksmoor",
    "garment": "Apron",
    "desc": "Waist apron with eyelets for non tangle ties.  Wide bellow pocket with centre stitch divide. Slant pocket right side as worn. Length 52cm. Tie threaded through eyelet and looped through to secure.",
@@ -4811,11 +4811,11 @@
    "brandPlace": "",
    "fabrics": [
     {
-     "code": "",
-     "name": "X133 200GSM COL 132",
+     "code": "CO5TEXAS913",
+     "name": "TEXAS BROWN DENIM 100% COTTON TWILL 330GSM (BR15)",
      "rating": "0.99",
-     "cost": "1.91",
-     "loc": "A4"
+     "cost": "3.22",
+     "loc": ""
     }
    ],
    "trims": [
@@ -4827,7 +4827,7 @@
     },
     {
      "code": "CMP-OH-LBL-WASH-01",
-     "desc": "OLIVER HARVEY WASH CARE LABEL 100% Organic cotton",
+     "desc": "OLIVER HARVEY WASH CARE LABEL 100% COTTON 40 DEGREE WASH",
      "qty": "1",
      "cost": "0.032"
     },
@@ -4850,10 +4850,28 @@
      "cost": "0.1321308"
     },
     {
-     "code": "CMP-THR-EP80-08569-68",
-     "desc": "THREAD — COATS EPIC 80'S BISCUIT 08569 — cost per metre",
+     "code": "CMP-THR-EP80-08975-82",
+     "desc": "THREAD — COATS EPIC 80'S BROWN 08975 — cost per metre",
      "qty": "30",
      "cost": "0.000714"
+    },
+    {
+     "code": "PKG-OH-GPS-500X750-01",
+     "desc": "OH GREASEPROOF TISSUE 500x750 — 1 sheet per OH product",
+     "qty": "1",
+     "cost": "0.07544"
+    },
+    {
+     "code": "PKG-TAPE-MSK-25x50-01",
+     "desc": "WHITE MASKING TAPE (25mmx50mm) — cost per metre (£0.645/50m roll), typical qty 0.9m",
+     "qty": "0.9",
+     "cost": "0.0129"
+    },
+    {
+     "code": "CMP-LBL-NYL-25-01",
+     "desc": "WHITE 25MM NYLON LABEL TAPE FOR TIBARD-PRINTED LABELS — cost per metre",
+     "qty": "0.03",
+     "cost": "0.039067"
     }
    ],
    "meas": [
@@ -4878,10 +4896,10 @@
      "value2": "30"
     }
    ],
-   "mfg": "Double turn side seam and hem and topstitch 12mm. Insert labels right side seam as worn 15cm down from top cut edge.\nDouble turn top of apron 1cm+5cm and topstitch at 5cm\nHem bellow pocket. Double turn 1cm + 3cm and stitch at 3cm\nUse marker for position of pocket. Bottom of pocket to be 24cm up from finished hem and central to width of apron.  Mark for centre and sides- top and bottom\nPress 1cm all round pocket.\nFold pocket in half and crease centre line. Set centre crease line to centre mark on apron and twin needle down centre of pocket..\nTwin needle each side of pocket.\nSet lower edge of pocket.  Set pleat at each side of pocket and at centre- centre pleats fall to centre. Twin needle base of pocket.\nSet pocket hem of slant pocket.- double turn 1cm.\nSet pocket to right side of apron as worn.  Set 26cm up from finished hem and 9cm in from right side seam as worn.\nMake waist ties from non tangle ties.  Turn under end by 1cm to neaten and then fold over 10cm and stitch down to secure 2 rows 6mm apart.",
+   "mfg": "Double turn side seam and hem and topstitch 12mm. Insert labels right side seam as worn 15cm down from top cut edge.\nDouble turn top of apron 1cm+5cm and topstitch at 5cm\nHem bellow pocket. Double turn 1cm + 3cm and stitch at 3cm\nUse marker for position of pocket. Top of pocket to be 9cm down from finished top of apron and central to width of apron.  Mark for centre and sides- top and bottom\nPress 1cm all round pocket.\nFold pocket in half and crease centre line. Set centre crease line to centre mark on apron and twin needle down centre of pocket. Set 1 row at each side of centre line.\nTwin needle each side of pocket.\nSet lower edge of pocket.  Set pleat at each side of pocket and at centre- centre pleats fall to centre. Twin needle base of pocket.\nSet pocket hem of slant pocket.- double turn 1cm.\nSet pocket to right side of apron as worn.  Set 26cm up from finished hem and 9cm in from right side seam as worn.\nMake waist ties from non tangle ties.  Turn under end by 1cm to neaten and then fold over 10cm and stitch down to secure 2 rows 6mm apart.",
    "fin": "Set eyelets to top of waist apron. Set 1 each side. Set centre of eyelet 3cm in from side of waist apron and centrally within stitch line at top of apron.\nThread waist ties through eyelet. Set loop end through eyelet and thread tie through to secure.\nPress,check, trim and told.",
-   "machMins": "10",
-   "finMins": "4",
+   "machMins": "14",
+   "finMins": "5",
    "cutBatch": "24",
    "cutMins": 15,
    "sampleQty": 2,
@@ -4903,8 +4921,8 @@
    "quoteShowSell": true,
    "quotePrinted": true,
    "quotePrintedAt": "2026-10-05",
-   "printed": false,
-   "printedAt": "",
+   "printed": true,
+   "printedAt": "2026-12-01",
    "productCode": null,
    "convertedAt": "",
    "version": 3,
@@ -5134,7 +5152,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-01T10:11:35.451Z",
+   "savedAt": "2026-12-01T10:20:25.810Z",
    "threadOwn": false,
    "weightG": "",
    "chgRef": "",
