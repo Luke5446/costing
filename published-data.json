@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-01",
- "publishedTS": "2026-12-01T11:03:25.189Z",
+ "publishedTS": "2026-12-01T11:46:24.784Z",
  "qSeq": 39,
  "srSeq": 22,
  "prodSeq": {
@@ -4813,7 +4813,7 @@
     {
      "code": "CO5TEXAS913",
      "name": "TEXAS BROWN DENIM 100% COTTON TWILL 330GSM (BR15)",
-     "rating": "0.99",
+     "rating": "0.50",
      "cost": "3.22",
      "loc": ""
     }
@@ -5152,7 +5152,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-01T11:01:25.128Z",
+   "savedAt": "2026-12-01T11:44:24.292Z",
    "threadOwn": false,
    "weightG": "",
    "chgRef": "",
