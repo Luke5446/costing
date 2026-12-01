@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-01",
- "publishedTS": "2026-12-01T10:43:39.773Z",
+ "publishedTS": "2026-12-01T10:50:21.229Z",
  "qSeq": 39,
  "srSeq": 22,
  "prodSeq": {
@@ -5152,7 +5152,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-01T10:41:38.856Z",
+   "savedAt": "2026-12-01T10:48:21.169Z",
    "threadOwn": false,
    "weightG": "",
    "chgRef": "",
@@ -5161,7 +5161,7 @@
    "logo2Img": "",
    "srRaisedAt": "2026-10-05",
    "sampleApprovedAt": "",
-   "commodity": "",
+   "commodity": "6211 42 1000",
    "salePrice": ""
   },
   {
