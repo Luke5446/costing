@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-01",
- "publishedTS": "2026-12-01T16:20:14.405Z",
+ "publishedTS": "2026-12-01T16:26:46.726Z",
  "qSeq": 39,
  "srSeq": 23,
  "prodSeq": {
@@ -10,7 +10,8 @@
   "COB": 3,
   "OHCJ": 2,
   "CJ": 1,
-  "OHAP": 1
+  "OHAP": 1,
+  "APB": 1
  },
  "chgSeq": 20,
  "srs": [
@@ -2450,7 +2451,7 @@
   {
    "quoteRef": "Q0023",
    "ref": "SR0023",
-   "status": "sampling",
+   "status": "production",
    "created": "2026-10-22",
    "due": "2026-10-22",
    "customer": "Betty's",
@@ -2548,8 +2549,8 @@
    "quotePrintedAt": "2026-10-22",
    "printed": false,
    "printedAt": "",
-   "productCode": null,
-   "convertedAt": "",
+   "productCode": "APB0001",
+   "convertedAt": "2026-12-01",
    "copiedFrom": "OHAPP065103",
    "version": 1,
    "history": [],
@@ -2557,7 +2558,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-01T16:20:12.534Z",
+   "savedAt": "2026-12-01T16:24:46.657Z",
    "threadOwn": true,
    "weightG": "",
    "commodity": "6211 42 1000",
@@ -2566,8 +2567,10 @@
    "placeImg": "",
    "logo2Img": "",
    "srRaisedAt": "2026-12-01",
-   "sampleApprovedAt": "",
-   "salePrice": ""
+   "sampleApprovedAt": "2026-12-01",
+   "salePrice": "24.90",
+   "specialBase": "APB0001",
+   "family": "special"
   },
   {
    "quoteRef": "Q0022",
