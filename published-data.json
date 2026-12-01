@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-01",
- "publishedTS": "2026-12-01T10:22:25.898Z",
+ "publishedTS": "2026-12-01T10:29:04.932Z",
  "qSeq": 39,
  "srSeq": 22,
  "prodSeq": {
@@ -4832,7 +4832,7 @@
      "cost": "0.032"
     },
     {
-     "code": "CMP-OH-NTT-25-03",
+     "code": "black 19mm",
      "desc": "BLACK OH NON TANGLE TAPE TIE 25MM",
      "qty": "2",
      "cost": "0.25171"
@@ -5152,7 +5152,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-01T10:20:25.810Z",
+   "savedAt": "2026-12-01T10:27:04.836Z",
    "threadOwn": false,
    "weightG": "",
    "chgRef": "",
