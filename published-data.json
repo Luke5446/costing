@@ -1,6 +1,6 @@
 {
- "publishedAt": "2026-12-01",
- "publishedTS": "2026-12-01T16:26:46.726Z",
+ "publishedAt": "2026-12-02",
+ "publishedTS": "2026-12-02T11:00:04.456Z",
  "qSeq": 39,
  "srSeq": 23,
  "prodSeq": {
@@ -2546,7 +2546,7 @@
    "quoteMarkup": 60,
    "quoteShowSell": true,
    "quotePrinted": true,
-   "quotePrintedAt": "2026-10-22",
+   "quotePrintedAt": "2026-12-02",
    "printed": false,
    "printedAt": "",
    "productCode": "APB0001",
@@ -2558,7 +2558,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-01T16:24:46.657Z",
+   "savedAt": "2026-12-02T10:58:04.374Z",
    "threadOwn": true,
    "weightG": "",
    "commodity": "6211 42 1000",
