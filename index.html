@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tibard Costing Calculator</title>
+<!-- Changelog: 2026-12-03 — cutting room details (markers, lengths, lay qty, mesh, contrast, Lectra pattern, variant) stay editable on a converted product, like the weight. Each change is saved at once (cutEditedAt) and wins over an older Production plan copy; the Production plan editor picks it up from published-data.json. -->
 <!-- Changelog: 2026-10-28 — 12 trim codes added to the built-in Sage trim list (TRIMCOSTS) from Trim Master List 11: rivets, capped studs, Texas Green thread, two zips. -->
 <!-- Changelog: 2026-11-11 — a size / fabric change now copies the customer logo, second logo and placement photo with the branding text (COB0002104 and COB0002112 were made without the MTC logo). Published copy backfills a missing main logo too. -->
 <!-- Changelog: 2026-10-28 — sales price (ex VAT) required on the product WO sent to IT, so IT can set the selling price in Sage. Stored as salePrice; not shown on the sample WO. -->
@@ -1626,7 +1627,7 @@ function pcOpen(i){
   var h=dl;
   if(s.archived) h+='<div class="pcok" style="background:#eef0f3;color:#44546A;border-color:#cbd2dc">&#128451; <strong>Archived</strong> '+pcE(pcFmtD(s.archivedAt)||'')+(s.archiveNote?' \u2014 '+pcE(s.archiveNote):'')+'. Never taken to an order; kept on file under the Archived tile.'+(PC_IS_EDITOR?' <button type="button" class="btn pcmini" style="background:#e8ecf3;color:var(--navy);margin-left:6px" onclick="pcUnarchive()">Unarchive</button>':'')+'</div>';
   if(s.copiedFromQuote && !s.ref) h+='<p class="pcnote" style="margin:0 0 8px">Copied from <strong>'+pcE(s.copiedFromQuote)+'</strong> \u2014 both quotes stay on file. Change the fabric (or anything else) and save.</p>';
-  if(locked) h+='<div class="pcok">This sample has been converted to <strong>'+pcE(s.productCode)+'</strong> — it is searchable and printable but no longer editable.'
+  if(locked) h+='<div class="pcok">This sample has been converted to <strong>'+pcE(s.productCode)+'</strong> — it is searchable and printable but no longer editable, apart from the cutting room details (markers, lengths, lay qty, Lectra pattern, variant), the weight, commodity code and sales price.'
     +(woLive?' <strong>Works order last edited '+pcE(pcFmtD(s.woEditedAt)||'—')+'</strong> in the Works Order Editor — that version is shown here and printed.'+(s.woSyncedAt?' Its marker and cutting details were written into this record on '+pcE(pcFmtD(s.woSyncedAt))+', so a copy for another colour or size starts from them.':''):' Works order as converted on '+pcE(pcFmtD(s.convertedAt))+' — the buffer app has not published a newer version'+(PC_WO.live?'':' (or could not be reached)')+'.')+'</div>';
   var pubCopy=pcPublishedCopy(s);
   if(PC_IS_EDITOR && pubCopy && pcCanon(pubCopy)!==pcCanon(s) && !s.draft){
@@ -1804,7 +1805,10 @@ function pcOpen(i){
   }
   if(ro){ b.querySelectorAll('input,select,textarea').forEach(function(el){ el.disabled=true; }); b.querySelectorAll('table button,.pctbl~button').forEach(function(el){ el.style.display='none'; }); b.querySelectorAll('td.pcdrag').forEach(function(el){ el.removeAttribute('draggable'); el.style.visibility='hidden'; });
     /* the weight arrives after the first production run, when the record is already locked - editors can still set it */
-    if(PC_IS_EDITOR && locked){ var wIn=document.getElementById('pcF_weightG'); if(wIn) wIn.disabled=false; var cIn=document.getElementById('pcF_comm'); if(cIn) cIn.disabled=false; var spIn=document.getElementById('pcF_salePrice'); if(spIn) spIn.disabled=false; }
+    if(PC_IS_EDITOR && locked){ var wIn=document.getElementById('pcF_weightG'); if(wIn) wIn.disabled=false; var cIn=document.getElementById('pcF_comm'); if(cIn) cIn.disabled=false; var spIn=document.getElementById('pcF_salePrice'); if(spIn) spIn.disabled=false;
+      /* 3 Dec 2026 (GT): the Lectra pattern is renamed and the markers made only after the product number exists, so the
+         cutting room details stay open on a converted product too. Each change is saved at once, like the weight. */
+      PC_CUT_IDS.forEach(function(id){ var el=document.getElementById(id); if(!el) return; el.disabled=false; el.addEventListener('change', pcCutSave); }); }
   }
 }
 
@@ -1886,6 +1890,7 @@ function pcConToggle(){
    works order's FABRIC table; the Sage name, price and location fill in, the rating is the GT's */
 function pcConFabPick(inp){
   var code=String(inp.value||'').trim().toUpperCase(); inp.value=code; if(!code) return;
+  if(PC_CUR>=0 && PC.srs[PC_CUR] && PC.srs[PC_CUR].productCode) return;   /* a converted product's fabric lines are the works order's - only the contrast marker is saved */
   var tb=document.getElementById('pcFabT'); if(!tb) return;
   var have=false; tb.querySelectorAll('input[data-k=code]').forEach(function(x){ if(String(x.value||'').trim().toUpperCase()===code) have=true; });
   if(have) return;
@@ -2171,6 +2176,23 @@ function pcWeightSave(inp){
   PC.srs[PC_CUR].weightG=inp.value.trim();
   PC.srs[PC_CUR].savedAt=pcNow();
   pcSaveData();
+}
+/* the cutting room fields on the form (also read by pcCollect for an open record) */
+var PC_CUT_IDS=['pcF_mkMain','pcF_mkLen','pcF_layQty','pcF_hasMesh','pcF_mkMesh','pcF_meshLen','pcF_meshLay','pcF_hasCon','pcF_conFab','pcF_mkCon','pcF_conLen','pcF_conLay','pcF_lectra','pcF_variant'];
+/* 3 Dec 2026: a converted product's cutting room details, saved as they are typed. Stamped cutEditedAt so this copy
+   wins over an older Production plan works order (pcWithLatestWO / pcWoSyncRecords) and the Production plan editor
+   can take it from published-data.json. "Download for buffer app" carries the same values. */
+function pcCutSave(){
+  if(!PC_IS_EDITOR||PC_CUR<0) return;
+  var s=PC.srs[PC_CUR]; if(!s.productCode) return;
+  var g=function(id){ var el=document.getElementById(id); return el?String(el.value||'').trim():''; }, ck=function(id){ var el=document.getElementById(id); return !!(el&&el.checked); };
+  s.markerMain=g('pcF_mkMain'); s.markerLen=g('pcF_mkLen'); s.layQty=g('pcF_layQty');
+  s.hasMesh=ck('pcF_hasMesh'); s.markerMesh=g('pcF_mkMesh'); s.meshLen=g('pcF_meshLen'); s.meshLay=g('pcF_meshLay');
+  s.hasCon=ck('pcF_hasCon'); s.conFab=g('pcF_conFab').toUpperCase(); s.markerCon=g('pcF_mkCon'); s.conLen=g('pcF_conLen'); s.conLay=g('pcF_conLay');
+  s.lectra=g('pcF_lectra'); s.variant=g('pcF_variant');
+  s.cutEditedAt=pcNow(); s.savedAt=s.cutEditedAt; pcSaveData();
+  var box=document.getElementById('pcExportBox');
+  if(box && !box.querySelector('.pcCutNote')) box.innerHTML='<div class="pcok pcCutNote" style="margin-top:12px">&#10003; Cutting details saved on '+pcE(s.productCode)+'. The Production plan editor picks them up when it next opens; or press <strong>Download for buffer app</strong> and send the file to Gail.</div>';
 }
 function pcSalePriceSave(inp){
   if(!PC_IS_EDITOR||PC_CUR<0) return;
@@ -2469,7 +2491,7 @@ function pcCopyQuote(){
   if(s0.productCode && pcLatestWO(s0)) s0=pcWithLatestWO(s0);   /* 19 Nov 2026: copy the live works order, not the stale record */
   var s=JSON.parse(JSON.stringify(s0)), from=s0.quoteRef||s0.ref||'';
   ['ref','srRaisedAt','convertedAt','sampleApprovedAt','printedAt','quotePrintedAt','due','chgRef','archived','archivedAt','archiveNote',
-   'family','specialBase','editScope','sourceCode','baseCode','prodCodeDraft','woEditedAt','woLive'].forEach(function(k){ delete s[k]; });
+   'family','specialBase','editScope','sourceCode','baseCode','prodCodeDraft','woEditedAt','woLive','cutEditedAt','woSyncedAt','woSyncedFrom'].forEach(function(k){ delete s[k]; });
   s.ref=''; s.productCode=null; s.isProduct=false; s.status='quote'; s.version=1; s.history=[];
   s.printed=false; s.quotePrinted=false; s.weightG=''; s.due=''; delete s.commodity; delete s.salePrice;   /* another fabric may be another code or price */
   s.quoteRef='Q'+String(PC.qSeq+1).padStart(4,'0'); PC.qSeq++;
@@ -2605,6 +2627,7 @@ function pcWoSyncRecords(){
   PC.srs.forEach(function(s){
     var st=pcLatestWO(s); if(!st) return;
     if(!st.markerMain && st.markerLen==null) return;            /* the planner has no cutting details yet - nothing to take */
+    if(pcCutOwn(s, st)) return;                                  /* 3 Dec 2026: edited here since the planner's copy - this record is the newer one */
     var live=pcCutFrom({}, st), diff=false;
     PC_CUT_KEYS.forEach(function(k){ if(String(s[k]==null?'':s[k])!==String(live[k]==null?'':live[k])) diff=true; });
     if(!diff) return;
@@ -2615,6 +2638,14 @@ function pcWoSyncRecords(){
   return n;
 }
 function pcWoDate(st){ return st?(st.editedAt||st.importedAt||''):''; }
+/* 3 Dec 2026: true when the cutting details typed here on a converted product (cutEditedAt) are as new as or newer than
+   the Production plan's works order and the planner has not yet taken them (cutSyncedAt) - then this record's own
+   markers, lengths, Lectra pattern and variant are shown, printed and kept, not the planner's older ones. */
+function pcCutOwn(s, st){
+  if(!s||!s.cutEditedAt||!st) return false;
+  if(st.cutSyncedAt && st.cutSyncedAt>=s.cutEditedAt) return false;
+  return String(s.cutEditedAt).slice(0,10)>=String(pcWoDate(st)||'').slice(0,10);
+}
 /* the buffer app's copy of a product, in this app's record shape, for showing and printing */
 function pcWithLatestWO(s){
   var st=pcLatestWO(s); if(!st) return s;
@@ -2630,6 +2661,7 @@ function pcWithLatestWO(s){
   o.markerMain=st.markerMain||''; o.markerMesh=st.markerMesh||''; o.markerLen=str(st.markerLen); o.layQty=str(st.layQty);
   o.hasMesh=!!st.hasMesh; o.meshLen=str(st.meshLen); o.meshLay=str(st.meshLay);
   o.hasCon=!!(st.hasCon||st.markerCon); o.conFab=st.conFab||''; o.markerCon=st.markerCon||''; o.conLen=str(st.conLen); o.conLay=str(st.conLay);
+  if(pcCutOwn(s, st)){ PC_CUT_KEYS.forEach(function(k){ o[k]=s[k]; }); o.lectra=s.lectra||''; o.variant=s.variant||''; }
   o.brandType=st.brandType||'None'; o.brandPlace=st.brandPlace||''; if(st.logoImg) o.logoImg=st.logoImg; if(st.placeImg) o.placeImg=st.placeImg;
   var rows=st.chart?PC_WO.charts[st.chart]:null;
   if(rows&&rows.length) o.meas=rows.map(function(r){ return {label:str(r[0]), value:str(r[1]), value2:''}; });
@@ -2977,7 +3009,7 @@ function pcCreateProduct(){
   if(!pcTrimQtyOK(s,'create')) return;
   if(scope1!=='size' && !pcFabricCodesOK(s,'create')) return;
   if(!pcCommOK(s,'create')) return;
-  if(!confirm('Create product '+code+'?\n\nIt is then locked like a converted sample: printable for IT and downloadable for the buffer app. Only the garment weight, commodity code and sales price stay editable.')) return;
+  if(!confirm('Create product '+code+'?\n\nIt is then locked like a converted sample: printable for IT and downloadable for the buffer app. Only the cutting room details (markers, Lectra pattern, variant), garment weight, commodity code and sales price stay editable.')) return;
   delete s.draft;
   s.productCode=code; s.status='production'; s.convertedAt=pcToday(); s.savedAt=pcNow();
   pcSaveData(); pcOpen(PC_CUR); pcRender();
