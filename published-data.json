@@ -1,6 +1,6 @@
 {
- "publishedAt": "2026-12-02",
- "publishedTS": "2026-12-02T11:00:04.456Z",
+ "publishedAt": "2026-12-03",
+ "publishedTS": "2026-12-03T10:37:05.724Z",
  "qSeq": 39,
  "srSeq": 23,
  "prodSeq": {
@@ -2760,7 +2760,7 @@
    "quoteMarkup": 60,
    "quoteShowSell": true,
    "quotePrinted": true,
-   "quotePrintedAt": "2026-10-19",
+   "quotePrintedAt": "2026-12-03",
    "printed": false,
    "printedAt": "",
    "productCode": null,
@@ -2771,7 +2771,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-10-19T09:07:05.630Z",
+   "savedAt": "2026-12-03T10:18:33.298Z",
    "weightG": "",
    "commodity": "",
    "chgRef": "",
@@ -2780,7 +2780,8 @@
    "logo2Img": "",
    "srRaisedAt": "",
    "sampleApprovedAt": "",
-   "threadOwn": false
+   "threadOwn": false,
+   "salePrice": ""
   },
   {
    "quoteRef": "",
