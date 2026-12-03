@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tibard Costing Calculator</title>
+<!-- Changelog: 2026-12-03 (GT requests) — fabric listed on the printed quote; Copy to new quote on unprinted quotes too; "Approved, no sample needed" converts a quote straight to a product (no SR number, noSample flag); "Raise SR now" allocates an SR number before the quote is approved (srEarly flag, stays a live quote until approved); Oliver Harvey price on the quote = cost + 25% uplift, then OH markup (ohMarkup, default 80%, 100% shown alongside; quoteShowOH). -->
 <!-- Changelog: 2026-12-03 — cutting room details (markers, lengths, lay qty, mesh, contrast, Lectra pattern, variant) stay editable on a converted product, like the weight. Each change is saved at once (cutEditedAt) and wins over an older Production plan copy; the Production plan editor picks it up from published-data.json. -->
 <!-- Changelog: 2026-10-28 — 12 trim codes added to the built-in Sage trim list (TRIMCOSTS) from Trim Master List 11: rivets, capped studs, Texas Green thread, two zips. -->
 <!-- Changelog: 2026-11-11 — a size / fabric change now copies the customer logo, second logo and placement photo with the branding text (COB0002104 and COB0002112 were made without the MTC logo). Published copy backfills a missing main logo too. -->
@@ -923,6 +924,8 @@ function pcNormalize(d){                 // shared by initial load and Restore �
     if(s.layQty===undefined) s.layQty='';
     if(s.quoteMarkup===undefined) s.quoteMarkup=60;
     if(s.quoteShowSell===undefined) s.quoteShowSell=true;
+    if(s.ohMarkup===undefined) s.ohMarkup=80;
+    if(s.quoteShowOH===undefined) s.quoteShowOH=false;
     if(s.quotePrinted===undefined) s.quotePrinted=false;
     if(s.quotePrintedAt===undefined) s.quotePrintedAt='';
     if(s.hasMesh===undefined) s.hasMesh=!!(s.markerMesh);
@@ -1355,14 +1358,16 @@ function pcPushPublish(txt, message, cb, attempt){
 /* ── board ── */
 var PC_STATUS={quote:'Quote — awaiting approval',sampling:'In sampling',feedback:'Awaiting customer feedback',hold:'On hold',approved:'Approved',production:'In production',rejected:'Rejected'};
 var PC_TILE=null;
-function pcIsOpenQuote(s){ return !s.isProduct && !s.ref && !s.quotePrinted && s.status!=='rejected'; }
-function pcIsLiveQuote(s){ return !s.isProduct && !s.ref && !s.draft && s.status!=='rejected'; }
+/* 3 Dec 2026: an SR number raised before approval (srEarly, for groundwork and correspondence) is still a quote until the customer approves */
+function pcSrEarly(s){ return !!s.ref && !!s.srEarly && !s.productCode; }
+function pcIsOpenQuote(s){ return !s.isProduct && (!s.ref||pcSrEarly(s)) && !s.quotePrinted && s.status!=='rejected'; }
+function pcIsLiveQuote(s){ return !s.isProduct && (!s.ref||pcSrEarly(s)) && !s.draft && s.status!=='rejected'; }
 function pcIsProductRec(s){ return !!s.productCode; }
 /* a size / fabric change (or new product) saved part-done: not yet a product */
 function pcIsPendingProduct(s){ return !!s.isProduct && !s.productCode; }
-function pcIsLiveSR(s){ return !!s.ref && !s.productCode && s.status!=='rejected'; }
+function pcIsLiveSR(s){ return !!s.ref && !pcSrEarly(s) && !s.productCode && s.status!=='rejected'; }
 function pcIsLateSR(s){ return pcIsLiveSR(s) && s.due && s.due<pcToday(); }
-function pcIsApprovedQuote(s){ return !!s.ref; }
+function pcIsApprovedQuote(s){ return (!!s.ref && !pcSrEarly(s)) || (!!s.productCode && !s.isProduct); }
 function pcIsApprovedSample(s){ return s.status==='approved' || !!s.productCode; }
 function pcTileToggle(which){ PC_TILE=(PC_TILE===which)?null:which; pcRender(); }
 /* a quote or sample never taken to an order, put away: it leaves the live tiles and the default board */
@@ -1582,7 +1587,7 @@ function pcNew(){
     fabrics:[], trims:[], meas:[], mfg:'', fin:'',
     machMins:'', finMins:'', cutBatch:'', cutMins:15, sampleQty:2,
     markerMain:'', markerMesh:'', markerLen:'', layQty:'', hasMesh:false, meshLen:'', meshLay:'', hasCon:false, conFab:'', markerCon:'', conLen:'', conLay:'', lectra:'', variant:'',
-    quoteMarkup:60, quoteShowSell:true, quotePrinted:false, quotePrintedAt:'',
+    quoteMarkup:60, quoteShowSell:true, ohMarkup:80, quoteShowOH:false, quotePrinted:false, quotePrintedAt:'',
     printed:false, printedAt:'', productCode:null, convertedAt:'', version:1, history:[], draft:true, isOH:false, ladies:false, mtc:false, size:'', savedAt:pcNow()};
   PC.srs.unshift(s); PC.qSeq++; pcSaveData();
   pcOpen(0);
@@ -1656,9 +1661,11 @@ function pcOpen(i){
     +'<div><div class="pclab">Garment name</div><select id="pcF_garment" onchange="pcSizeRefresh()">'+gOpts+'</select></div>'
     +'<div><div class="pclab">'+(s.ref?'Sample due date':'Due date (set 10 days out when approved)')+'</div><input id="pcF_due" type="date" value="'+pcE(s.due)+'"></div>'
     +'<div><div class="pclab">Status</div><select id="pcF_status">'+stOpts+'</select>'
-    +((s.srRaisedAt||s.sampleApprovedAt)?'<div class="pcnote" style="margin-top:3px">'
+    +((s.srRaisedAt||s.sampleApprovedAt||s.srEarly||s.noSample)?'<div class="pcnote" style="margin-top:3px">'
+      +(pcSrEarly(s)?'SR number raised '+pcFmtD(s.srEarlyAt)+' before approval \u2014 awaiting the customer':'')
       +(s.srRaisedAt?'Quote approved '+pcFmtD(s.srRaisedAt):'')
-      +(s.srRaisedAt&&s.sampleApprovedAt?' \u00b7 ':'')
+      +(s.noSample?'Approved, no sample needed'+(s.quoteApprovedAt?' '+pcFmtD(s.quoteApprovedAt):''):'')
+      +((s.srRaisedAt||s.noSample)&&s.sampleApprovedAt?' \u00b7 ':'')
       +(s.sampleApprovedAt?'Sample approved '+pcFmtD(s.sampleApprovedAt):'')+'</div>':'')
     +'</div>'
     +'</div>'
@@ -1697,6 +1704,11 @@ function pcOpen(i){
     +'<div class="pcrow" style="grid-template-columns:180px 1fr">'
     +'<div><div class="pclab">Quote markup %</div><input id="pcF_qmk" type="number" step="1" value="'+pcE(s.quoteMarkup==null?60:s.quoteMarkup)+'"></div>'
     +'<div style="align-self:end;font-size:12px;color:var(--mut);padding-bottom:8px"><label><input type="checkbox" id="pcF_qsell"'+(s.quoteShowSell!==false?' checked':'')+'> Show sell price (cost + markup) on the printed quote</label></div>'
+    +'</div>'
+    /* 3 Dec 2026 (GT): an Oliver Harvey price - Tibard cost + 25% intercompany uplift, then the OH markup (80% default, 100% shown alongside) */
+    +'<div class="pcrow" style="grid-template-columns:180px 1fr">'
+    +'<div><div class="pclab">OH markup % (after +25% uplift)</div><input id="pcF_ohmk" type="number" step="1" value="'+pcE(s.ohMarkup==null?80:s.ohMarkup)+'"></div>'
+    +'<div style="align-self:end;font-size:12px;color:var(--mut);padding-bottom:8px"><label><input type="checkbox" id="pcF_qoh"'+(s.quoteShowOH?' checked':'')+'> Show the Oliver Harvey price on the printed quote (cost + 25% uplift, then OH markup; 100% shown alongside)</label></div>'
     +'</div>'
     +'<p class="pcnote">The garment name sets the specials code prefix (e.g. Chef jacket → CJ). Branding EMB/DTF adds the '+PC_BRAND_LETTER+' automatically (CJ'+PC_BRAND_LETTER+'…); None leaves it out.</p>'
     +'</div></div>';
@@ -1777,14 +1789,16 @@ function pcOpen(i){
   h+='<button class="btn" style="background:#e8ecf3;color:var(--navy)" onclick="pcCost()">Costing</button>';
   if(!s.isProduct) h+='<button class="btn" style="background:#C9A24B;color:#22262e" onclick="pcQuotePrint()">&#128424; Print quote</button>';
   if(PC_IS_EDITOR && s.isProduct && !s.productCode) h+='<button class="btn" style="background:#d1fae5;color:#065f46;font-weight:700" onclick="pcCreateProduct()">Create new product</button>';
-  if(PC_IS_EDITOR && !s.ref && !s.isProduct) h+='<button class="btn" style="background:#d1fae5;color:#065f46" onclick="pcToSR()">Customer approved \u2192 raise SR</button>';
+  if(PC_IS_EDITOR && (!s.ref||pcSrEarly(s)) && !s.isProduct) h+='<button class="btn" style="background:#d1fae5;color:#065f46" onclick="pcToSR()">Customer approved \u2192 '+(s.ref?'start sample '+pcE(s.ref):'raise SR')+'</button>';
+  if(PC_IS_EDITOR && !s.ref && !s.isProduct && !s.productCode) h+='<button class="btn" style="background:#e8ecf3;color:var(--navy)" onclick="pcSrEarlyRaise()" title="Allocate the SR number now, for groundwork and emails, before the quote is approved. It stays a live quote.">Raise SR now (no quote yet)</button>';
+  if(PC_IS_EDITOR && !s.ref && !s.isProduct && !s.productCode) h+='<button class="btn" style="background:#d1fae5;color:#065f46" onclick="pcConvert(true)" title="A re-cost of a style the customer already knows: no sample, no SR number - straight to a product code">Approved, no sample \u2192 product\u2026</button>';
   if(s.ref) h+='<button class="btn" style="background:var(--navy);color:#fff" onclick="pcPrint()">&#128424; Print sample WO</button>';
   if(s.productCode) h+='<button class="btn" style="background:#1F3864;color:#fff" onclick="pcPrintProduct()">&#128424; Print product WO\u2026</button>';
   if(PC_IS_EDITOR && s.ref && !locked) h+='<button class="btn" style="background:#fef3c7;color:#92400e" onclick="pcRevise()">&#10227; Revise SR &rarr; V'+((s.version||1)+1)+'</button>';
   if(PC_IS_EDITOR && s.ref && !locked) h+='<button class="btn" style="background:#d1fae5;color:#065f46" onclick="pcConvert()">Convert to product\u2026</button>';
   if(s.productCode) h+='<button class="btn" style="background:#7A5B14;color:#fff" onclick="pcExport()">Download for buffer app</button>';
   if(PC_IS_EDITOR && s.sourceCode && !pcHasBrand(PC.srs[i]) && pcBrandSource(s.sourceCode).has) h+='<button class="btn" style="background:#fef3c7;color:#7a5b14" onclick="pcCarryBrand()" title="This was made from '+pcE(s.sourceCode)+', which carries branding and logos this record does not">Carry over logos from '+pcE(s.sourceCode)+'</button>';
-  if(PC_IS_EDITOR && !s.isProduct && !s.draft) h+='<button class="btn" style="background:#e8ecf3;color:var(--navy)" onclick="pcCopyQuote()" title="A new quote with everything copied, customer included - for the same customer in a different fabric. Both stay on file.">&#10697; Copy to new quote</button>';
+  if(PC_IS_EDITOR && !s.isProduct) h+='<button class="btn" style="background:#e8ecf3;color:var(--navy)" onclick="pcCopyQuote()" title="A new quote with everything copied, customer included - for the same customer in a different fabric. Both stay on file.">&#10697; Copy to new quote</button>';
   if(PC_IS_EDITOR && !s.isProduct && !s.productCode && !s.draft && !s.archived) h+='<button class="btn" style="background:#eef0f3;color:#44546A" onclick="pcArchive()" title="Never taken to an order: move it off the live tiles and keep it under Archived">&#128451; Archive</button>';
   if(PC_IS_EDITOR && s.draft) h+='<button class="btn" style="background:#fee2e2;color:#991b1b;margin-left:auto" onclick="pcDelete()">Delete</button>';
   h+='<button class="btn" style="background:#e8ecf3;color:var(--navy);'+(PC_IS_EDITOR&&s.draft?'':'margin-left:auto')+'" onclick="pcCloseX()">Close</button>';
@@ -1863,6 +1877,8 @@ function pcCollect(s){
   var qmk=document.getElementById('pcF_qmk').value;
   s.quoteMarkup = qmk===''?60:pcNum(qmk);
   s.quoteShowSell=document.getElementById('pcF_qsell').checked;
+  var omk=document.getElementById('pcF_ohmk'); s.ohMarkup=(omk&&omk.value!=='')?pcNum(omk.value):80;
+  var qoh=document.getElementById('pcF_qoh'); s.quoteShowOH=!!(qoh&&qoh.checked);
 }
 function pcMeshToggle(){
   var c=document.getElementById('pcF_hasMesh'), r=document.getElementById('pcMeshFields');
@@ -1984,15 +2000,30 @@ function pcDelete(){
 function pcToSR(){
   if(PC_CUR<0||!PC_IS_EDITOR) return;
   var s=PC.srs[PC_CUR];
-  if(s.ref) return;
+  if(s.ref && !pcSrEarly(s)) return;
   pcCollect(s);
-  var next='SR'+String(PC.srSeq+1).padStart(4,'0');
-  if(!confirm('Customer has approved '+s.quoteRef+'?\n\nThis raises sample works order '+next+' \u2014 the record keeps its quote number and moves to In sampling.')) return;
+  var next=s.ref||('SR'+String(PC.srSeq+1).padStart(4,'0'));
+  if(!confirm('Customer has approved '+s.quoteRef+'?\n\n'+(s.ref?'Sample works order '+next+' (raised early) moves to In sampling.':'This raises sample works order '+next+' \u2014 the record keeps its quote number and moves to In sampling.'))) return;
   delete s.draft;
-  s.ref=next; PC.srSeq++;
+  if(!s.ref){ s.ref=next; PC.srSeq++; }
+  delete s.srEarly;
   s.status='sampling'; s.srRaisedAt=pcToday();
   /* sample due 10 days from approval unless a date was already chosen - still editable */
   if(!s.due){ var dd=new Date(); dd.setDate(dd.getDate()+10); s.due=dd.toISOString().slice(0,10); }
+  pcSaveData(); pcOpen(PC_CUR); pcRender();
+}
+/* 3 Dec 2026 (GT): an SR number before the quote is approved - groundwork (a printed stripe, design options) is
+   filed and emailed under the SR number from the start. The record stays a live quote; "Customer approved" then
+   starts the sample under the same number. */
+function pcSrEarlyRaise(){
+  if(PC_CUR<0||!PC_IS_EDITOR) return;
+  var s=PC.srs[PC_CUR];
+  if(s.ref||s.isProduct||s.productCode) return;
+  pcCollect(s);
+  var next='SR'+String(PC.srSeq+1).padStart(4,'0');
+  if(!confirm('Allocate '+next+' to '+s.quoteRef+' now, before the quote is approved?\n\nIt stays a live quote; press "Customer approved" later to start the sample under the same number.')) return;
+  delete s.draft;
+  s.ref=next; PC.srSeq++; s.srEarly=true; s.srEarlyAt=pcToday(); s.savedAt=pcNow();
   pcSaveData(); pcOpen(PC_CUR); pcRender();
 }
 
@@ -2077,11 +2108,16 @@ function pcTrimQtyOK(s, verb){
   if(noQty.length){ alert('Cannot '+verb+' yet — '+noQty.length+' trim line(s) have no quantity:\n\n'+noQty.map(function(t){ return '• '+t.code+' — '+(t.desc||''); }).join('\n')+'\n\nEvery trim picked needs its quantity per unit (1 for a label or tag, metres for thread or tape).'); return false; }
   return true;
 }
-function pcConvert(){
+function pcConvert(noSample){
   if(PC_CUR<0||!PC_IS_EDITOR) return;
   var s=PC.srs[PC_CUR];
-  if(!s.ref){ alert('Approve the quote and raise the SR sample first.'); return; }
+  if(!s.ref && !noSample){ alert('Approve the quote and raise the SR sample first.'); return; }
   pcCollect(s);
+  /* 3 Dec 2026 (GT): a re-cost of a style the customer already knows needs no sample - the quote goes straight to a
+     product code with no SR number, so SR numbers always mean a real sample */
+  if(noSample){ if(s.ref){ alert('This record already has a sample works order - use Convert to product.'); return; }
+    if(!confirm('Customer has approved '+s.quoteRef+' and no sample is needed?\n\nThis creates the product code straight from the quote - no SR number is used.')) return;
+  }
   var missing=s.trims.filter(function(t){ return !t.code; });
   if(missing.length){ alert('Cannot convert yet — '+missing.length+' trim line(s) have no Sage code:\n\n'+missing.map(function(t){return '• '+(t.desc||'(no description)');}).join('\n')+'\n\nAdd proper trim codes first.'); return; }
   if(!pcTrimQtyOK(s,'convert')) return;
@@ -2089,7 +2125,7 @@ function pcConvert(){
   if(!pcCommOK(s,'convert')) return;
   var tok=pcSizeTok(s.size);
   if(pcSizeList(s) && !s.size){ alert('Pick the size first \u2014 the product code carries it (e.g. CJ0002M), so one special make code can cover several sizes.'); return; }
-  if(s.status!=='approved'){ if(!confirm(s.ref+' is not marked Approved. Convert anyway?')) return; }
+  if(s.status!=='approved' && !noSample){ if(!confirm(s.ref+' is not marked Approved. Convert anyway?')) return; }
   var cat=null;
   PC_CATS.forEach(function(c){ if(c[1].toUpperCase()===String(s.garment||'').trim().toUpperCase()) cat=c[0]; });
   var ohp=s.isOH?(s.ladies?'OHL':'OH'):'';
@@ -2117,6 +2153,7 @@ function pcConvert(){
   /* a typed stock code (with -- for the size) is a stock family; anything else is a special make whose base is the code without its size */
   if(choice.trim()){ if(/--/.test(code)||pcStockParts(code)) s.family='stock'; else { s.family='special'; s.specialBase=(tok&&code.slice(-tok.length)===tok)?code.slice(0,-tok.length):code; } }
   else s.family='special';
+  if(noSample){ delete s.draft; s.noSample=true; s.quoteApprovedAt=pcToday(); }
   s.productCode=code; s.status='production'; s.convertedAt=pcToday(); s.savedAt=pcNow();
   pcSaveData(); pcOpen(PC_CUR); pcRender();
 }
@@ -2359,6 +2396,7 @@ function pcQuotePrint(){
   var isEMB=s.brandType==='EMB', isDTF=s.brandType==='DTF';
   var sell=c.total*(1+mk/100)+(isEMB?PC_EMB_CHARGE:0);
   var showSell=s.quoteShowSell!==false;
+  var ohmk=(s.ohMarkup==null||s.ohMarkup==='')?80:pcNum(s.ohMarkup), ohBase=c.total*1.25+(isEMB?PC_EMB_CHARGE:0), showOH=!!s.quoteShowOH;
   var mkLen=pcPos(s.markerLen), layQ=pcPos(s.layQty);
   var qref=s.quoteRef||s.ref;
   var missingLab=(pcNum(s.machMins)<=0||pcNum(s.finMins)<=0);
@@ -2384,6 +2422,8 @@ function pcQuotePrint(){
     +(s.ref||s.productCode?'<tr><th>Sample ref</th><td>'+e(s.ref||'—')+'</td><th>Product code</th><td>'+e(s.productCode||'—')+'</td></tr>':'')
     +'</table>'
     +'<div class="band">DESCRIPTION</div><table><tr><td>'+e(s.desc||'—')+'</td></tr></table>'
+    /* 3 Dec 2026 (GT): the fabric on the quote, so two quotes for the same apron in different cloths read apart */
+    +'<div class="band">FABRIC</div><table>'+((s.fabrics||[]).filter(function(f){ return f&&(f.name||f.code); }).map(function(f){ return '<tr><th>'+e(f.code||'\u2014')+'</th><td>'+e(f.name||'')+(pcPos(f.rating)?' <span style="font-weight:400;font-size:11px;color:#666">'+e(f.rating)+' m per unit</span>':'')+'</td></tr>'; }).join('')||'<tr><td>\u2014</td></tr>')+'</table>'
     +'<div class="band">CUSTOMER BRANDING</div><table><tr><th>Type</th><td>'+e(s.brandType||'None')+(s.brandPlace?' — '+e(s.brandPlace):'')+'</td></tr>'
     +(s.logoImg&&s.brandType!=='None'?'<tr><th>Customer logo</th><td><img src="'+s.logoImg+'" alt="customer logo" style="max-height:80px;max-width:240px"></td></tr>':'')
     +(s.logo2Img&&s.brandType!=='None'?'<tr><th>Second logo / artwork</th><td><img src="'+s.logo2Img+'" alt="second logo" style="max-height:80px;max-width:240px"></td></tr>':'')
@@ -2398,6 +2438,8 @@ function pcQuotePrint(){
     +(showSell&&isEMB?'<tr><th>EMB embroidery charge</th><td>+ £'+PC_EMB_CHARGE.toFixed(2)+' per unit</td></tr>':'')
     +(showSell?'<tr class="tot"><td>Quoted price per unit (cost + '+mk+'%'+(isEMB?' + £'+PC_EMB_CHARGE.toFixed(2)+' EMB':'')+')</td><td>£'+sell.toFixed(2)+'</td></tr>':'')
     +(isDTF?'<tr><td colspan="2" style="font-weight:700;color:#7A5B14">DTF branding: logo charge to be added.</td></tr>':'')
+    +(showOH?'<tr><th>Oliver Harvey cost (cost + 25% uplift'+(isEMB?' + EMB':'')+')</th><td>£'+ohBase.toFixed(2)+'</td></tr>'
+      +'<tr class="tot"><td>Oliver Harvey price per unit (OH cost + '+ohmk+'%)</td><td>£'+(ohBase*(1+ohmk/100)).toFixed(2)+(ohmk!==100?' &nbsp;<span style="font-weight:400;font-size:12px">at 100%: £'+(ohBase*2).toFixed(2)+'</span>':'')+'</td></tr>':'')
     +'</table>'
     +'<div class="band">MOQ / CUTTING</div><table>'
     +'<tr><th>Lay qty</th><td style="font-weight:700">'+(layQ? layQ+' garment'+(layQ===1?'':'s')+' cut per lay — set the MOQ in multiples of '+layQ : '—')+'</td></tr>'
@@ -2491,7 +2533,7 @@ function pcCopyQuote(){
   if(s0.productCode && pcLatestWO(s0)) s0=pcWithLatestWO(s0);   /* 19 Nov 2026: copy the live works order, not the stale record */
   var s=JSON.parse(JSON.stringify(s0)), from=s0.quoteRef||s0.ref||'';
   ['ref','srRaisedAt','convertedAt','sampleApprovedAt','printedAt','quotePrintedAt','due','chgRef','archived','archivedAt','archiveNote',
-   'family','specialBase','editScope','sourceCode','baseCode','prodCodeDraft','woEditedAt','woLive','cutEditedAt','woSyncedAt','woSyncedFrom'].forEach(function(k){ delete s[k]; });
+   'family','specialBase','editScope','sourceCode','baseCode','prodCodeDraft','woEditedAt','woLive','cutEditedAt','woSyncedAt','woSyncedFrom','srEarly','srEarlyAt','noSample','quoteApprovedAt'].forEach(function(k){ delete s[k]; });
   s.ref=''; s.productCode=null; s.isProduct=false; s.status='quote'; s.version=1; s.history=[];
   s.printed=false; s.quotePrinted=false; s.weightG=''; s.due=''; delete s.commodity; delete s.salePrice;   /* another fabric may be another code or price */
   s.quoteRef='Q'+String(PC.qSeq+1).padStart(4,'0'); PC.qSeq++;
@@ -2772,7 +2814,7 @@ function pcCopyBuild(src, code){
     fabrics:[], trims:[], meas:[], mfg:'', fin:'',
     machMins:'', finMins:'', cutBatch:'', cutMins:15, sampleQty:2,
     markerMain:'', markerMesh:'', markerLen:'', layQty:'', hasMesh:false, meshLen:'', meshLay:'', hasCon:false, conFab:'', markerCon:'', conLen:'', conLay:'', lectra:'', variant:'',
-    quoteMarkup:60, quoteShowSell:true, quotePrinted:false, quotePrintedAt:'',
+    quoteMarkup:60, quoteShowSell:true, ohMarkup:80, quoteShowOH:false, quotePrinted:false, quotePrintedAt:'',
     printed:false, printedAt:'', productCode:null, convertedAt:'', copiedFrom:code, version:1, history:[], draft:true, isOH:false, ladies:false, mtc:false, size:'', savedAt:pcNow()};
   if(src.src==='wo'){
     var st=src.st;
@@ -2806,7 +2848,7 @@ function pcCopyBuild(src, code){
        already shows and prints - so a marker corrected in the Works Order Editor is not copied stale into a new colour */
     if(o.productCode && pcLatestWO(o)){ o=pcWithLatestWO(o); s.copiedCutFrom='planner'; }
     ['garment','desc','brandType','brandPlace','mfg','fin','machMins','finMins','cutBatch','cutMins','sampleQty',
-     'markerMain','markerMesh','markerLen','layQty','hasMesh','meshLen','meshLay','hasCon','conFab','markerCon','conLen','conLay','lectra','variant','quoteMarkup','quoteShowSell','isOH','ladies','mtc','size',
+     'markerMain','markerMesh','markerLen','layQty','hasMesh','meshLen','meshLay','hasCon','conFab','markerCon','conLen','conLay','lectra','variant','quoteMarkup','quoteShowSell','ohMarkup','quoteShowOH','isOH','ladies','mtc','size',
      'logoImg','logo2Img','placeImg']   /* the customer logo and placement photo go with the branding text, else a new size prints without its embroidery */
       .forEach(function(k){ if(o[k]!==undefined) s[k]=o[k]; });
     s.fabrics=JSON.parse(JSON.stringify(o.fabrics||[]));
