@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-07",
- "publishedTS": "2026-12-07T14:57:59.348Z",
+ "publishedTS": "2026-12-07T15:23:30.309Z",
  "qSeq": 40,
  "srSeq": 23,
  "prodSeq": {
@@ -83,12 +83,12 @@
      "value2": ""
     },
     {
-     "label": "Width  of tie at end in cm",
+     "label": "Width of tie at end in cm",
      "value": "2.3",
      "value2": ""
     }
    ],
-   "mfg": "Set elastic to crown and enclsoe at hem. Stitch at width 1.5cm\nBag out each end of side panel and turn through.\nSet crown to side panel - 5 thread .Insert label at left side as worn. Set label 3cm fromj finished back edge of crown.\nFold band in half and enclose raw edges.  Edge long edge.and end.",
+   "mfg": "Set elastic to crown and enclsoe at hem. Stitch at width 1.5cm\nBag out each end of side panel and turn through.\nSet crown to side panel - 5 thread .Insert label at left side as worn. Set label 3cm from finished back edge of crown.\nFold band in half and enclose raw edges.  Edge long edge.and end.",
    "fin": "Trim, check and fold",
    "machMins": "8",
    "finMins": "2",
@@ -125,7 +125,7 @@
    "ladies": false,
    "mtc": false,
    "size": "One size",
-   "savedAt": "2026-12-07T14:47:13.904Z",
+   "savedAt": "2026-12-07T15:21:33.343Z",
    "weightG": "",
    "commodity": "6505009090",
    "salePrice": ""
