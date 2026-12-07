@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-07",
- "publishedTS": "2026-12-07T15:49:18.964Z",
+ "publishedTS": "2026-12-07T15:58:40.000Z",
  "qSeq": 40,
  "srSeq": 23,
  "prodSeq": {
@@ -128,7 +128,14 @@
    "savedAt": "2026-12-07T15:47:18.897Z",
    "weightG": "",
    "commodity": "6505009090",
-   "salePrice": ""
+   "salePrice": "",
+   "chgRef": "",
+   "logoImg": "",
+   "placeImg": "",
+   "logo2Img": "",
+   "srRaisedAt": "",
+   "sampleApprovedAt": "",
+   "threadOwn": false
   },
   {
    "quoteRef": "Q0039",
@@ -5034,8 +5041,8 @@
      "cost": "0.032"
     },
     {
-     "code": "black 19mm",
-     "desc": "black 18mm non tangle tape AWAIT CODE",
+     "code": "CMP-WNT-18-03",
+     "desc": "BLACK NON TANGLE TIES",
      "qty": "2",
      "cost": "0.25171"
     },
@@ -5354,7 +5361,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-07T15:48:00.210Z",
+   "savedAt": "2026-12-07T15:56:39.915Z",
    "threadOwn": false,
    "weightG": "",
    "chgRef": "",
