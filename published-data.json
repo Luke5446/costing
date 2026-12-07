@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-07",
- "publishedTS": "2026-12-07T15:23:30.309Z",
+ "publishedTS": "2026-12-07T15:34:07.255Z",
  "qSeq": 40,
  "srSeq": 23,
  "prodSeq": {
@@ -88,7 +88,7 @@
      "value2": ""
     }
    ],
-   "mfg": "Set elastic to crown and enclsoe at hem. Stitch at width 1.5cm\nBag out each end of side panel and turn through.\nSet crown to side panel - 5 thread .Insert label at left side as worn. Set label 3cm from finished back edge of crown.\nFold band in half and enclose raw edges.  Edge long edge.and end.",
+   "mfg": "Set studs pre-make up for badge\nSet elastic to crown and enclose at hem. Stitch at width 1.5cm\nBag out each end of side panel and turn through.\nSet crown to side panel - 5 thread .Insert label at left side as worn. Set label 3cm from finished back edge of crown.\nFold band in half and enclose raw edges.  Edge long edge.and end.",
    "fin": "Trim, check and fold",
    "machMins": "8",
    "finMins": "2",
@@ -125,7 +125,7 @@
    "ladies": false,
    "mtc": false,
    "size": "One size",
-   "savedAt": "2026-12-07T15:21:33.343Z",
+   "savedAt": "2026-12-07T15:32:12.433Z",
    "weightG": "",
    "commodity": "6505009090",
    "salePrice": ""
