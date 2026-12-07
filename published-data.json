@@ -1,7 +1,7 @@
 {
  "publishedAt": "2026-12-07",
- "publishedTS": "2026-12-07T12:14:09.959Z",
- "qSeq": 39,
+ "publishedTS": "2026-12-07T14:25:51.362Z",
+ "qSeq": 40,
  "srSeq": 23,
  "prodSeq": {
   "OHAPB": 3,
@@ -15,6 +15,95 @@
  },
  "chgSeq": 20,
  "srs": [
+  {
+   "quoteRef": "Q0040",
+   "ref": "",
+   "status": "quote",
+   "created": "2026-12-07",
+   "due": "2026-12-07",
+   "customer": "ECO NINJA",
+   "garment": "Accessory (hats, ties…)",
+   "desc": "Bandana style hat with elastic at back with ties",
+   "brandType": "None",
+   "brandPlace": "",
+   "fabrics": [
+    {
+     "code": "PCX781116T",
+     "name": "FRENCH NAVY 140G (X781) - COLOUR 116",
+     "rating": "0.22",
+     "cost": "1.6549",
+     "loc": ""
+    }
+   ],
+   "trims": [
+    {
+     "code": "CMP-LBL-NYL-25-01",
+     "desc": "WHITE 25MM NYLON LABEL TAPE FOR TIBARD-PRINTED LABELS — cost per metre",
+     "qty": "0.1",
+     "cost": "0.039067"
+    },
+    {
+     "code": "",
+     "desc": "WHITE 6MM WOVEN ELASTIC — cost per metre",
+     "qty": "0.1",
+     "cost": "0.0861"
+    },
+    {
+     "code": "",
+     "desc": "ECO NINJA LABEL",
+     "qty": "1",
+     "cost": "0.05"
+    },
+    {
+     "code": "CMP-THR-EP80-07935-15",
+     "desc": "THREAD — COATS EPIC 80'S NAVY 07935 — cost per metre",
+     "qty": "20",
+     "cost": "0.000714"
+    }
+   ],
+   "meas": [],
+   "mfg": "",
+   "fin": "",
+   "machMins": "8",
+   "finMins": "2",
+   "cutBatch": "24",
+   "cutMins": 15,
+   "sampleQty": 2,
+   "markerMain": "SR1371001",
+   "markerMesh": "",
+   "markerLen": "0.83",
+   "layQty": "4",
+   "hasMesh": false,
+   "meshLen": "",
+   "meshLay": "",
+   "hasCon": false,
+   "conFab": "",
+   "markerCon": "",
+   "conLen": "",
+   "conLay": "",
+   "lectra": "THEATREHATS",
+   "variant": "SR1371",
+   "quoteMarkup": 60,
+   "quoteShowSell": true,
+   "ohMarkup": 80,
+   "quoteShowOH": false,
+   "quotePrinted": false,
+   "quotePrintedAt": "",
+   "printed": false,
+   "printedAt": "",
+   "productCode": null,
+   "convertedAt": "",
+   "version": 1,
+   "history": [],
+   "isOH": false,
+   "ladies": false,
+   "mtc": false,
+   "size": "One size",
+   "savedAt": "2026-12-07T14:23:50.402Z",
+   "weightG": "",
+   "commodity": "",
+   "salePrice": ""
+  },
   {
    "quoteRef": "Q0039",
    "ref": "",
