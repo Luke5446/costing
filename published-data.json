@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-07",
- "publishedTS": "2026-12-07T15:34:07.255Z",
+ "publishedTS": "2026-12-07T15:39:12.357Z",
  "qSeq": 40,
  "srSeq": 23,
  "prodSeq": {
@@ -23,7 +23,7 @@
    "due": "2026-12-07",
    "customer": "ECO NINJA",
    "garment": "Accessory (hats, ties…)",
-   "desc": "Bandana style hat with elastic at back with ties",
+   "desc": "Bandana style hat with elastic at back with ties. 2 x studs at front for detachable badge.",
    "brandType": "None",
    "brandPlace": "",
    "fabrics": [
@@ -113,8 +113,8 @@
    "quoteShowSell": true,
    "ohMarkup": 80,
    "quoteShowOH": false,
-   "quotePrinted": false,
-   "quotePrintedAt": "",
+   "quotePrinted": true,
+   "quotePrintedAt": "2026-12-07",
    "printed": false,
    "printedAt": "",
    "productCode": null,
@@ -125,7 +125,7 @@
    "ladies": false,
    "mtc": false,
    "size": "One size",
-   "savedAt": "2026-12-07T15:32:12.433Z",
+   "savedAt": "2026-12-07T15:34:33.716Z",
    "weightG": "",
    "commodity": "6505009090",
    "salePrice": ""
