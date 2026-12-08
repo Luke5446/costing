@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-08",
- "publishedTS": "2026-12-08T16:02:26.831Z",
+ "publishedTS": "2026-12-08T16:09:14.279Z",
  "qSeq": 43,
  "srSeq": 23,
  "prodSeq": {
@@ -135,7 +135,7 @@
    ],
    "mfg": "Set pen pocket hem. Overlock and turn 2.5cm and stitch down\nSet pen pocket to left sleeve as worn. Set 10cm down from top edge and back edge of pen pocket to centre of sleeve. Insert OH tax tab to base of pocket outer edge.\nBartack pen pocket at each side and at top of centre stitch line.\nSet mesh panels to sleeve\nSet sleeve hem facing and edgestiitch.\n5 thread join back panel seams together. Join side panels and mesh panels.  Join shoulders. Set sleeves join sleeve/under arm seam.\nSet collar and insert Oliver Harvey tape . Stitch down front edge and back neck.\nSet twin needle body hem at 2.5cm to top row of stitching.\nPress inside edge up 1cm.  Stiitch down sleeve facing",
    "fin": "Set top and lower ring studs\nCheck, trim and press\nIndividually wrapped in OH tissue paper — OH description label bottom right-hand corner of tissue",
-   "machMins": "48",
+   "machMins": "26",
    "finMins": "8",
    "cutBatch": "25",
    "cutMins": 15,
@@ -171,7 +171,7 @@
    "ladies": false,
    "mtc": false,
    "size": "38",
-   "savedAt": "2026-12-08T16:00:26.762Z",
+   "savedAt": "2026-12-08T16:03:40.109Z",
    "threadOwn": false,
    "weightG": "",
    "commodity": "6203 33 1000",
