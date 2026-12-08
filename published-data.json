@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-08",
- "publishedTS": "2026-12-08T10:29:27.995Z",
+ "publishedTS": "2026-12-08T10:49:22.945Z",
  "qSeq": 42,
  "srSeq": 23,
  "prodSeq": {
@@ -15,6 +15,148 @@
  },
  "chgSeq": 20,
  "srs": [
+  {
+   "quoteRef": "Q0042",
+   "ref": "",
+   "status": "quote",
+   "created": "2026-12-08",
+   "due": "2026-12-22",
+   "customer": "Eagle & Child",
+   "garment": "Apron",
+   "desc": "Texas Green Ladies Waist Apron with darts and 2 x shaped hip pockets with angled pocket mouth. Reversed self fabric ties through eyelets — Oliver Harvey Ladies Range ·",
+   "brandType": "None",
+   "brandPlace": "",
+   "fabrics": [
+    {
+     "code": "CO5TEXAS912",
+     "name": "TEXAS GREEN DENIM 100% COTTON TWILL 330GSM (GE62)",
+     "rating": "",
+     "cost": "3.22",
+     "loc": ""
+    }
+   ],
+   "trims": [
+    {
+     "code": "CMP-THR-EP80-05925-497",
+     "desc": "THREAD — COATS EPIC 80'S HEATHER GREEN 05925 — cost per metre",
+     "qty": "30",
+     "cost": "0.000714"
+    },
+    {
+     "code": "CMP-OH-LBL-WASH-01",
+     "desc": "OLIVER HARVEY WASH CARE LABEL 100% Cotton 40 degree wash",
+     "qty": "1",
+     "cost": "0.032"
+    },
+    {
+     "code": "LABELOH5771",
+     "desc": "Oliver Harvey 'Button' Woven Centrefold Label (32x80mm)",
+     "qty": "1",
+     "cost": "0.04335"
+    },
+    {
+     "code": "CMP-30RD-28-931",
+     "desc": "ANTIQUE BRASS RING FOR 30MM EYELET",
+     "qty": "2",
+     "cost": "0.1321308"
+    },
+    {
+     "code": "CMP-30ED-28-931",
+     "desc": "ANTIQUE BRASS EYELET 30MM — pair with CMP-30RD-28-931 ring",
+     "qty": "2",
+     "cost": "0.14985"
+    },
+    {
+     "code": "PKG-OH-GPS-500X750-01",
+     "desc": "OH GREASEPROOF TISSUE 500x750 — 1 sheet per OH product",
+     "qty": "1",
+     "cost": "0.07544"
+    },
+    {
+     "code": "PKG-TAPE-MSK-25x50-01",
+     "desc": "WHITE MASKING TAPE (25mmx50mm) — cost per metre (£0.645/50m roll), typical qty 0.9m",
+     "qty": "0.9",
+     "cost": "0.0129"
+    },
+    {
+     "code": "TAXTABOH07/01",
+     "desc": "Oliver Harvey Side Seam Tax Tab Red/White (23x29mm) — every OH product, qty 1",
+     "qty": "1",
+     "cost": "0.01678"
+    }
+   ],
+   "meas": [
+    {
+     "label": "Width of skirt at hem in cm",
+     "value": "86.5",
+     "value2": ""
+    },
+    {
+     "label": "Width of skirt at waist in cm",
+     "value": "82.5",
+     "value2": ""
+    },
+    {
+     "label": "Length from waist to hem",
+     "value": "46",
+     "value2": ""
+    },
+    {
+     "label": "Pocket width x depth in cm",
+     "value": "19",
+     "value2": "20.5"
+    }
+   ],
+   "mfg": "Make waist ties. bag out both ends. fold in half, enclose raw edges and edgestitch long edge.\nSet darts to top of apron stitching 1mm past steck hole and then stitch for 1cm on edge. back tack to secure.\nSet eyelet re-inforcement pieces.\nDouble turn and topstitch 12mm all round apron. (side seam, top and bottom) insert labels right side seam as worn 1cm below eyelet re-inforcement piece.\nSet hem to pocket slant edge. turn 1 + 1.5cm and topstitch. start stitching from notch.\nEdgestitch pocket to front. base of pocket set 15cm up from finished hem and 17cm in from finished side seam . insert red OH tab to top of left side of pocket as worn.\nNote apron to come back after eyelets set to have waist ties attached. Set tie through eyelet 4cm and stitch down to secure. Join to be on inside as worn. Set 2 rows of stitching to width of strap to secure.",
+   "fin": "Set bartack vertical at side of pocket and horizontal at top of pocket. total 4 bartacks per apron.\nSet eyelets. set centre of eyelet 3cm in from side seam and 3cm down from side seam.\nCheck,trim, press and fold.\nTissue in oliver harvey tissue .set description label bottom right hand corner.",
+   "machMins": "",
+   "finMins": "",
+   "cutBatch": "25",
+   "cutMins": 15,
+   "sampleQty": 2,
+   "markerMain": "",
+   "markerMesh": "",
+   "markerLen": "",
+   "layQty": "",
+   "hasMesh": false,
+   "meshLen": "",
+   "meshLay": "",
+   "hasCon": false,
+   "conFab": "",
+   "markerCon": "",
+   "conLen": "",
+   "conLay": "",
+   "lectra": "Ohapp0652 varient 0652ft",
+   "variant": "0652FT",
+   "quoteMarkup": 60,
+   "quoteShowSell": true,
+   "ohMarkup": 80,
+   "quoteShowOH": false,
+   "quotePrinted": false,
+   "quotePrintedAt": "",
+   "printed": false,
+   "printedAt": "",
+   "productCode": null,
+   "convertedAt": "",
+   "copiedFrom": "OHAPP065283",
+   "version": 1,
+   "history": [],
+   "isOH": true,
+   "ladies": false,
+   "mtc": false,
+   "size": "",
+   "savedAt": "2026-12-08T10:42:29.392Z",
+   "threadOwn": false,
+   "weightG": "",
+   "commodity": "",
+   "salePrice": "",
+   "chgRef": "",
+   "logoImg": "",
+   "placeImg": "",
+   "logo2Img": "",
+   "srRaisedAt": "",
+   "sampleApprovedAt": ""
+  },
   {
    "quoteRef": "Q0041",
    "ref": "",
@@ -2685,10 +2827,10 @@
    "cutBatch": "24",
    "cutMins": 15,
    "sampleQty": 2,
-   "markerMain": "SR00015SAM",
+   "markerMain": "OHAP0001001",
    "markerMesh": "",
-   "markerLen": "1.3",
-   "layQty": "2",
+   "markerLen": "2.17",
+   "layQty": "4",
    "hasMesh": false,
    "meshLen": "",
    "meshLay": "",
@@ -2714,7 +2856,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-07T09:08:48.986Z",
+   "savedAt": "2026-12-08T10:47:22.858Z",
    "threadOwn": true,
    "weightG": "",
    "commodity": "6211 43 1000",
@@ -2729,8 +2871,8 @@
    "family": "special",
    "ohMarkup": 80,
    "quoteShowOH": false,
-   "woSyncedAt": "2026-12-07",
-   "woSyncedFrom": "2026-12-03"
+   "woSyncedAt": "2026-12-08",
+   "woSyncedFrom": "2026-12-08"
   },
   {
    "quoteRef": "Q0023",
