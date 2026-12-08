@@ -1,7 +1,7 @@
 {
- "publishedAt": "2026-12-07",
- "publishedTS": "2026-12-07T16:37:28.791Z",
- "qSeq": 41,
+ "publishedAt": "2026-12-08",
+ "publishedTS": "2026-12-08T10:29:27.995Z",
+ "qSeq": 42,
  "srSeq": 23,
  "prodSeq": {
   "OHAPB": 3,
@@ -134,7 +134,10 @@
    "threadOwn": true,
    "weightG": "",
    "commodity": "",
-   "salePrice": ""
+   "salePrice": "",
+   "chgRef": "",
+   "srRaisedAt": "",
+   "sampleApprovedAt": ""
   },
   {
    "quoteRef": "Q0040",
