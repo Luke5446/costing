@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-08",
- "publishedTS": "2026-12-08T16:22:56.028Z",
+ "publishedTS": "2026-12-08T16:28:02.276Z",
  "qSeq": 43,
  "srSeq": 23,
  "prodSeq": {
@@ -171,7 +171,7 @@
    "ladies": false,
    "mtc": false,
    "size": "38",
-   "savedAt": "2026-12-08T16:22:40.649Z",
+   "savedAt": "2026-12-08T16:22:57.490Z",
    "threadOwn": false,
    "weightG": "",
    "commodity": "6203 33 1000",
