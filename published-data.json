@@ -1,7 +1,7 @@
 {
  "publishedAt": "2026-12-08",
- "publishedTS": "2026-12-08T11:17:10.860Z",
- "qSeq": 42,
+ "publishedTS": "2026-12-08T14:58:37.749Z",
+ "qSeq": 43,
  "srSeq": 23,
  "prodSeq": {
   "OHAPB": 3,
@@ -15,6 +15,158 @@
  },
  "chgSeq": 20,
  "srs": [
+  {
+   "quoteRef": "Q0043",
+   "ref": "",
+   "status": "quote",
+   "created": "2026-12-08",
+   "due": "2026-12-22",
+   "customer": "Sandy Lane",
+   "garment": "Chef jacket",
+   "desc": "White Cheshire chef jacket — 3/4  sleeve with v split detail at sleeve hem.· Mesh side-seam panels · Front double-breasted press-stud fastening · Pen pocket LHSAW",
+   "brandType": "None",
+   "brandPlace": "",
+   "fabrics": [
+    {
+     "code": "PC14001",
+     "name": "White Cooltex 1 poly-cotton 50% / 50%",
+     "rating": "1.45",
+     "cost": "3.09",
+     "loc": "A3"
+    },
+    {
+     "code": "MESH2290901",
+     "name": "Coolmax mesh fabric, qual 22909, white",
+     "rating": "0.1",
+     "cost": "1.1854",
+     "loc": "B8"
+    }
+   ],
+   "trims": [
+    {
+     "code": "CMP-THR-PC075-32109-01",
+     "desc": "Thread: THREAD — WHITE PERMA CORE 75 20000 M CONE 32109W (Somac) — cost per metre",
+     "qty": "220",
+     "cost": "0.0005055"
+    },
+    {
+     "code": "CMP-STD-SOC-032B-677",
+     "desc": "NICKEL RING PRESS STUD 032B/B — MALE FITTING",
+     "qty": "10",
+     "cost": "0.016632"
+    },
+    {
+     "code": "CMP-OH-PIP-TIB009B-01",
+     "desc": "OLIVER HARVEY NECK RIBBON WHITE (P-TIB009B) — cost per metre",
+     "qty": "0.36",
+     "cost": "0.87"
+    },
+    {
+     "code": "LABELOH5771",
+     "desc": "Labels: Oliver Harvey woven label, back neck",
+     "qty": "1",
+     "cost": "0.04335"
+    },
+    {
+     "code": "TAXTABOH07/01",
+     "desc": "Oliver Harvey Side Seam Tax Tab Red/White (23x29mm) — every OH product, qty 1",
+     "qty": "1",
+     "cost": "0.01678"
+    },
+    {
+     "code": "CMP-OH-LBL-WASH-01",
+     "desc": "OLIVER HARVEY WASH CARE LABEL 50% Cotton 50% Polyester 100% Polyester Mesh - right side as worn",
+     "qty": "1",
+     "cost": "0.032"
+    },
+    {
+     "code": "CMP-LBL-NYL-25-01",
+     "desc": "WHITE 25MM NYLON LABEL TAPE FOR TIBARD-PRINTED LABELS — cost per metre",
+     "qty": "0.03",
+     "cost": "0.039067"
+    },
+    {
+     "code": "OHSWINGTAG",
+     "desc": "POS swing tag: Oliver Harvey kraft swing tag 50x75mm — fix through the garment label. Removed by customer.",
+     "qty": "1",
+     "cost": "0.0646"
+    },
+    {
+     "code": "CMP-STD-DUO-032B-677",
+     "desc": "NICKEL RING PRESS STUD 032B/C — FEMALE FITTING",
+     "qty": "10",
+     "cost": "0.01958"
+    },
+    {
+     "code": "CMP-STD-RING-032B-677",
+     "desc": "NICKEL RING PRESS STUD 032B/AR — PRONG FITTING",
+     "qty": "20",
+     "cost": "0.010395"
+    },
+    {
+     "code": "PKG-OH-GPS-500X750-01",
+     "desc": "OH GREASEPROOF TISSUE 500x750 — 1 sheet per OH product",
+     "qty": "1",
+     "cost": "0.07544"
+    },
+    {
+     "code": "PKG-TAPE-MSK-25x50-01",
+     "desc": "WHITE MASKING TAPE (25mmx50mm) — cost per metre (£0.645/50m roll), typical qty 0.9m",
+     "qty": "0.9",
+     "cost": "0.0129"
+    }
+   ],
+   "meas": [],
+   "mfg": "Set pen pocket hem. Overlock and turn 2.5cm and stitch down\nSet pen pocket to left sleeve as worn. Set 10cm down from top edge and back edge of pen pocket to centre of sleeve. Insert OH tax tab to base of pocket outer edge.\nBartack pen pocket at each side and at top of centre stitch line.\nSet mesh panels to sleeve\nSet sleeve hem facing and stitch down at 4cm.\n5 thread join back panel seams together. Join side panels and mesh panels.  Join shoulders. Set sleeves join sleeve/under arm seam.\nSet collar and insert Oliver Harvey tape . Stitch down front edge and back neck.\nSet twin needle hem at 2.5cm to top row of stitching.",
+   "fin": "Set top and lower ring studs\nCheck, trim and press\nIndividually wrapped in OH tissue paper — OH description label bottom right-hand corner of tissue",
+   "machMins": "",
+   "finMins": "",
+   "cutBatch": "25",
+   "cutMins": 15,
+   "sampleQty": 2,
+   "markerMain": "jh to do",
+   "markerMesh": "OH2100",
+   "markerLen": "",
+   "layQty": "1",
+   "hasMesh": true,
+   "meshLen": "1.12",
+   "meshLay": "11",
+   "hasCon": false,
+   "conFab": "",
+   "markerCon": "",
+   "conLen": "",
+   "conLay": "",
+   "lectra": "OH2 — Cheshire — long sleeves, with mesh fabric side and underarm",
+   "variant": "JH to do",
+   "quoteMarkup": 60,
+   "quoteShowSell": false,
+   "ohMarkup": 80,
+   "quoteShowOH": true,
+   "quotePrinted": false,
+   "quotePrintedAt": "",
+   "printed": false,
+   "printedAt": "",
+   "productCode": null,
+   "convertedAt": "",
+   "copiedFrom": "OHCJMCHESHIRE--01",
+   "version": 1,
+   "history": [],
+   "isOH": true,
+   "ladies": false,
+   "mtc": false,
+   "size": "",
+   "savedAt": "2026-12-08T14:56:37.654Z",
+   "threadOwn": false,
+   "weightG": "",
+   "commodity": "",
+   "salePrice": "",
+   "chgRef": "",
+   "logoImg": "",
+   "placeImg": "",
+   "logo2Img": "",
+   "srRaisedAt": "",
+   "sampleApprovedAt": ""
+  },
   {
    "quoteRef": "Q0042",
    "ref": "",
