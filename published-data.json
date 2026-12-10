@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-10",
- "publishedTS": "2026-12-10T10:38:58.865Z",
+ "publishedTS": "2026-12-10T10:44:02.926Z",
  "qSeq": 43,
  "srSeq": 23,
  "prodSeq": {
@@ -983,7 +983,7 @@
    "garment": "Apron",
    "desc": "Printed stripe Retail Bib apron with eyelet detail for detachable cross over straps - Two hip mitred pockets · Eyelets at waist for neck strap/waist tie. · Lower studs at top of bib. To have detachable neck/waist tie set with studs at neck and set through eyelets at waist. - Hanger loop at lower edge of bib facing.",
    "brandType": "EMB",
-   "brandPlace": "",
+   "brandPlace": "Malverleys logo in yellow thread . Centre bib.",
    "fabrics": [
     {
      "code": "",
@@ -1113,7 +1113,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-10T10:38:51.391Z",
+   "savedAt": "2026-12-10T10:41:31.457Z",
    "threadOwn": true,
    "chgRef": "",
    "logoImg": "",
