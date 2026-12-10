@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-10",
- "publishedTS": "2026-12-10T10:44:02.926Z",
+ "publishedTS": "2026-12-10T10:48:05.760Z",
  "qSeq": 43,
  "srSeq": 23,
  "prodSeq": {
@@ -981,15 +981,15 @@
    "due": "2026-11-24",
    "customer": "Malverleys",
    "garment": "Apron",
-   "desc": "Printed stripe Retail Bib apron with eyelet detail for detachable cross over straps - Two hip mitred pockets · Eyelets at waist for neck strap/waist tie. · Lower studs at top of bib. To have detachable neck/waist tie set with studs at neck and set through eyelets at waist. - Hanger loop at lower edge of bib facing.",
+   "desc": "Printed Honey gold stripe Retail Bib apron with eyelet detail for detachable cross over straps - Two hip mitred pockets - MATCH STRIPE OF POCKET TO APRON · Eyelets at waist for neck strap/waist tie. · Lower studs at top of bib. To have detachable stripe neck/waist tie set with studs at neck and set through eyelets at waist. - Hanger loop at lower edge of bib facing.",
    "brandType": "EMB",
    "brandPlace": "Malverleys logo in yellow thread . Centre bib.",
    "fabrics": [
     {
-     "code": "",
-     "name": "yellow printed stripe fabric from Manchester Manufacturing",
-     "rating": "1.0",
-     "cost": "20.00",
+     "code": "CO2218940/66",
+     "name": "Honey gold printed stripe fabric from Manchester Manufacturing",
+     "rating": "0.89",
+     "cost": "13.05",
      "loc": "A4"
     }
    ],
@@ -1113,7 +1113,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-10T10:41:31.457Z",
+   "savedAt": "2026-12-10T10:48:03.425Z",
    "threadOwn": true,
    "chgRef": "",
    "logoImg": "",
@@ -1122,8 +1122,8 @@
    "srRaisedAt": "2026-11-17",
    "sampleApprovedAt": "2026-12-03",
    "weightG": "",
-   "commodity": "",
-   "salePrice": "",
+   "commodity": "6211 42 1000",
+   "salePrice": "55.00",
    "ohMarkup": 80,
    "quoteShowOH": true
   },
