@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-10",
- "publishedTS": "2026-12-10T10:17:11.204Z",
+ "publishedTS": "2026-12-10T10:22:15.178Z",
  "qSeq": 43,
  "srSeq": 23,
  "prodSeq": {
@@ -1101,7 +1101,7 @@
    "quoteMarkup": 60,
    "quoteShowSell": true,
    "quotePrinted": true,
-   "quotePrintedAt": "2026-11-17",
+   "quotePrintedAt": "2026-12-10",
    "printed": true,
    "printedAt": "2026-11-23",
    "productCode": null,
@@ -1113,7 +1113,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-10T10:16:06.669Z",
+   "savedAt": "2026-12-10T10:20:20.519Z",
    "threadOwn": true,
    "chgRef": "",
    "logoImg": "",
