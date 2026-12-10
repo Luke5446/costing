@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-10",
- "publishedTS": "2026-12-10T10:22:15.178Z",
+ "publishedTS": "2026-12-10T10:38:58.865Z",
  "qSeq": 43,
  "srSeq": 23,
  "prodSeq": {
@@ -171,7 +171,7 @@
    "ladies": false,
    "mtc": false,
    "size": "38",
-   "savedAt": "2026-12-09T12:55:27.903Z",
+   "savedAt": "2026-12-10T10:37:14.455Z",
    "threadOwn": false,
    "weightG": "",
    "commodity": "6203 33 1000",
@@ -982,7 +982,7 @@
    "customer": "Malverleys",
    "garment": "Apron",
    "desc": "Printed stripe Retail Bib apron with eyelet detail for detachable cross over straps - Two hip mitred pockets · Eyelets at waist for neck strap/waist tie. · Lower studs at top of bib. To have detachable neck/waist tie set with studs at neck and set through eyelets at waist. - Hanger loop at lower edge of bib facing.",
-   "brandType": "None",
+   "brandType": "EMB",
    "brandPlace": "",
    "fabrics": [
     {
@@ -995,10 +995,10 @@
    ],
    "trims": [
     {
-     "code": "CMP-THR-EP80-01472-940",
-     "desc": "THREAD COATS EPIC 80'S HONEY GOLD 01472",
+     "code": "CMP-THR-EP80-07935-15",
+     "desc": "THREAD — COATS EPIC 80'S Honey gold 01472 — cost per metre",
      "qty": "30",
-     "cost": "1"
+     "cost": "0.000714"
     },
     {
      "code": "LABELOH5771",
@@ -1099,7 +1099,7 @@
    "lectra": "OHAP0534 - VARIENT 0535/DS. Retail bib apron , Two hip pockets, bib facing and eyelet re-inforcement pieces. NECK STRAP CUT SEPARATELY ON OWN ROUTING CARD",
    "variant": "0535/DS",
    "quoteMarkup": 60,
-   "quoteShowSell": true,
+   "quoteShowSell": false,
    "quotePrinted": true,
    "quotePrintedAt": "2026-12-10",
    "printed": true,
@@ -1113,7 +1113,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-10T10:20:20.519Z",
+   "savedAt": "2026-12-10T10:38:51.391Z",
    "threadOwn": true,
    "chgRef": "",
    "logoImg": "",
@@ -1125,7 +1125,7 @@
    "commodity": "",
    "salePrice": "",
    "ohMarkup": 80,
-   "quoteShowOH": false
+   "quoteShowOH": true
   },
   {
    "quoteRef": "Q0036",
