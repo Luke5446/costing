@@ -1,6 +1,6 @@
 {
- "publishedAt": "2026-12-09",
- "publishedTS": "2026-12-09T12:57:28.926Z",
+ "publishedAt": "2026-12-10",
+ "publishedTS": "2026-12-10T09:57:51.306Z",
  "qSeq": 43,
  "srSeq": 23,
  "prodSeq": {
@@ -9790,26 +9790,20 @@
  ],
  "trimsList": [
   {
-   "code": "Plain black non-tangle tape ties",
-   "name": "Ties & straps",
-   "cost": 6,
-   "unit": "6",
-   "supplier": "Black 18mm p/e apron tape cut to 1 mtr lengths"
-  },
-  {
-   "code": "Large Bronze cap 15mm",
-   "name": "Studs",
-   "cost": 0,
-   "unit": "",
-   "supplier": "100135"
-  },
-  {
-   "code": "Large Bronze socket",
-   "name": "Studs",
-   "cost": 0,
-   "unit": "",
-   "supplier": "100136"
+   "code": "Thread — Coats Epic 80's Honey Gold 01472",
+   "name": "Thread",
+   "cost": 1,
+   "unit": "1",
+   "supplier": ""
   }
  ],
- "fabricsList": []
+ "fabricsList": [
+  {
+   "code": "Malverleys Honey Gold/ Warm Cream printed stripe- 100% cotton Base fabric 2218 optic - 1.48m printed width -",
+   "name": "Price for 45m+ is £13.05/m",
+   "cost": 0,
+   "unit": "",
+   "supplier": ""
+  }
+ ]
 }
