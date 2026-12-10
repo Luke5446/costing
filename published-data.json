@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-10",
- "publishedTS": "2026-12-10T10:48:05.760Z",
+ "publishedTS": "2026-12-10T16:46:45.250Z",
  "qSeq": 43,
  "srSeq": 23,
  "prodSeq": {
@@ -1113,7 +1113,7 @@
    "ladies": false,
    "mtc": false,
    "size": "",
-   "savedAt": "2026-12-10T10:48:03.425Z",
+   "savedAt": "2026-12-10T10:55:08.393Z",
    "threadOwn": true,
    "chgRef": "",
    "logoImg": "",
