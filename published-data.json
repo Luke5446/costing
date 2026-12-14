@@ -1,8 +1,8 @@
 {
  "publishedAt": "2026-12-14",
- "publishedTS": "2026-12-14T16:04:43.708Z",
- "qSeq": 43,
- "srSeq": 24,
+ "publishedTS": "2026-12-14T16:23:01.393Z",
+ "qSeq": 44,
+ "srSeq": 25,
  "prodSeq": {
   "OHAPB": 3,
   "CT": 1,
@@ -15,6 +15,181 @@
  },
  "chgSeq": 20,
  "srs": [
+  {
+   "quoteRef": "Q0044",
+   "status": "sampling",
+   "created": "2026-12-14",
+   "customer": "THWAITES THORPE PARK",
+   "garment": "Apron",
+   "desc": "Red waist apron 2 x hip pocket.— Oliver Harvey Trims.  \nDetachable stud fastened waist ties.\nFOR THIS SPECIAL WAIST TIES ARE SELF FABRIC SO ARE CUT WITH THE APRON AND PACKED WITH THE APRON",
+   "brandType": "EMB",
+   "brandPlace": "Letter T logo in cream.  Set to left front as worn. Centre of logo to be in line with front edge of left pocket as worn.",
+   "fabrics": [
+    {
+     "code": "PC2X13307",
+     "name": "RED POLY/COTTON 200G (X133 COLOUR 111)",
+     "rating": "0.52",
+     "cost": "1.99",
+     "loc": ""
+    }
+   ],
+   "trims": [
+    {
+     "code": "CMP-THR-EP80-03860-07",
+     "desc": "THREAD — COATS EPIC 80'S RED 03860 — cost per metre",
+     "qty": "30",
+     "cost": "0.000714"
+    },
+    {
+     "code": "CMP-STD-9B-287",
+     "desc": "BRONZE LARGE ROUND MALE STUD (YKK 0100137) — 4-part apron stud: cap + socket / stud + post",
+     "qty": "2",
+     "cost": "0.05124"
+    },
+    {
+     "code": "CMP-STD-PST-9B-287",
+     "desc": "BRONZE LARGE ROUND MALE STUD POST (YKK 0100134) — 4-part apron stud: cap + socket / stud + post",
+     "qty": "2",
+     "cost": "0.03553"
+    },
+    {
+     "code": "CMP-OH-LBL-WASH-01",
+     "desc": "OLIVER HARVEY WASH CARE LABEL",
+     "qty": "1",
+     "cost": "0.032"
+    },
+    {
+     "code": "LABELOH5771",
+     "desc": "Oliver Harvey 'Button' Woven Centrefold Label (32x80mm)",
+     "qty": "1",
+     "cost": "0.04335"
+    },
+    {
+     "code": "CMP-30ED-28-931",
+     "desc": "ANTIQUE BRASS EYELET 30MM — pair with CMP-30RD-28-931 ring",
+     "qty": "2",
+     "cost": "0.14985"
+    },
+    {
+     "code": "CMP-30RD-28-931",
+     "desc": "ANTIQUE BRASS RING FOR 30MM EYELET",
+     "qty": "2",
+     "cost": "0.1321308"
+    },
+    {
+     "code": "TAXTABOH07/01",
+     "desc": "Oliver Harvey Side Seam Tax Tab Red/White (23x29mm) — every OH product, qty 1",
+     "qty": "1",
+     "cost": "0.01678"
+    },
+    {
+     "code": "OHSWINGTAG",
+     "desc": "Oliver Harvey Kraft Swing Tag 50x75mm",
+     "qty": "1",
+     "cost": "0.0646"
+    },
+    {
+     "code": "PKG-OH-GPS-500X750-01",
+     "desc": "OH GREASEPROOF TISSUE 500x750 — 1 sheet per OH product",
+     "qty": "1",
+     "cost": "0.07544"
+    },
+    {
+     "code": "CMP-STD-SOC-9B-287",
+     "desc": "BRONZE LARGE ROUND STUD SOCKET (YKK 0100136) — 4-part apron stud: cap + socket / stud + post",
+     "qty": "2",
+     "cost": "0.05124"
+    },
+    {
+     "code": "CMP-STD-CAP-9B-287",
+     "desc": "BRONZE LARGE 15MM ROUND STUD FASTENER CAP (YKK 0100135) — 4-part apron stud: cap + socket / stud + post",
+     "qty": "2",
+     "cost": "0.1131"
+    },
+    {
+     "code": "PKG-TAPE-MSK-25x50-01",
+     "desc": "WHITE MASKING TAPE (25mmx50mm) — cost per metre (£0.645/50m roll), typical qty 0.9m",
+     "qty": "0.9",
+     "cost": "0.0129"
+    }
+   ],
+   "meas": [
+    {
+     "label": "WIDTH OF SKIRT",
+     "value": "70",
+     "value2": ""
+    },
+    {
+     "label": "Pocket",
+     "value": "18.5 × 19.5",
+     "value2": ""
+    },
+    {
+     "label": "LENGTH FROM WAIST TO HEM",
+     "value": "45",
+     "value2": ""
+    },
+    {
+     "label": "LENGTH OF SIDE SEAM",
+     "value": "45",
+     "value2": ""
+    },
+    {
+     "label": "WAIST TIES LENGTH X WIDTH",
+     "value": "108 × 2.6",
+     "value2": ""
+    }
+   ],
+   "mfg": "Wash/care instructions 65% RECYCLED  POLYESTER 35% ORGANIC COTTON 60 DEGREE WASH/2 DOT IRON/P DRY CLEAN/ DO NOT BLEACH/TUMBLE DRY  SET LABEL 4CM DOWN FROM FINISHED RIGHT SIDE SEAM AS WORN\nSet eyelet re-inforcement pieces.\nDOUBLE TURN SIDE SEAM , TOP AND HEM AND TOPSTITCH 12MM.    INSERT LABELS RIGHT SIDE SEAM.\nLABELOH5771 - SET OH LABEL 4CM DOWN FROM RIGHT SIDE SEAM AS WORN.  SET ON TOP OF CARE LABEL.\nSET HEM TO POCKET.  DOUBLE TURN 1 + 2CM AND TOPSTITCH 1.8CM\nEDGESTITCH POCKET TO FRONT.  POCKETS SET 16CM DOWN FROM  FINISHED TOP EDGE  AND SET 5CM IN FROM FINISHED SIDE SEAM.  INSERT RED OH TAB TO TOP OF LEFT SIDE OF LEFT  POCKET AS WORN.\nRed Taxtab SET LEVEL WITH TOP OF LEFT POCKET. LEFT SIDE OF POCKET AS WORN.\nMAKE WAIST TIES - Use reverse side of fabric as right side\nV TACK (TRIANGLE STITCH) TOP OF POCKETS TO SECURE.\nBAG OUT BOTH ENDS OF STRAP.  ENCLOSE RAW EDGES AND EDGESTITCH LONG EDGE.  PRESS TO ENSURE THERE IS NO TWISTING OF THE STRAP AND IT LIES FLAT\nSET TO STRAP 2 CAP/SOCKET AND 2 STUD/POST AT EACH END. USE MARKER TOTAL 4 STUDS",
+   "fin": "SET EYELETS.  CENTRE OF EYELET TO BE 3CM IN FROM SIDE SEAM AND 3CM DOWN FROM TOP EDGE.\nFor waist ties - 2 x Cap and  2 x Stud set to one end of strap.   USE MARKER FOR SPACING.  Note Stud as pairs and keep together.\nThread waist tie through eyelet and secure.\nCHECK,TRIM, PRESS AND FOLD.\nWRAP IN TISSUE. BAG STICKER SET TO BOTTOM RIGHT HAND CORNER.",
+   "machMins": "10",
+   "finMins": "10",
+   "cutBatch": "24",
+   "cutMins": 15,
+   "sampleQty": 2,
+   "markerMain": "0631DSTIE01",
+   "markerMesh": "",
+   "markerLen": "1.01",
+   "layQty": "2",
+   "hasMesh": false,
+   "meshLen": "",
+   "meshLay": "",
+   "lectra": "OHAPP0631",
+   "variant": "0631DSTIE",
+   "quoteMarkup": 60,
+   "quoteShowSell": false,
+   "quotePrinted": true,
+   "printed": false,
+   "productCode": null,
+   "copiedFrom": "OHAPP0631153DS",
+   "version": 1,
+   "history": [],
+   "isOH": true,
+   "logoImg": "",
+   "weightG": "",
+   "placeImg": "",
+   "savedAt": "2026-12-14T16:20:57.915Z",
+   "logo2Img": "",
+   "hasCon": false,
+   "conFab": "",
+   "markerCon": "",
+   "conLen": "",
+   "conLay": "",
+   "threadOwn": false,
+   "ohMarkup": 80,
+   "quoteShowOH": true,
+   "ref": "SR0025",
+   "isProduct": false,
+   "due": "2026-12-24",
+   "copiedFromQuote": "Q0001",
+   "ladies": false,
+   "mtc": false,
+   "size": "",
+   "commodity": "6211 43 1000",
+   "salePrice": "",
+   "quotePrintedAt": "2026-12-14",
+   "srRaisedAt": "2026-12-14"
+  },
   {
    "quoteRef": "Q0043",
    "ref": "SR0024",
