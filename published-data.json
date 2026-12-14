@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-14",
- "publishedTS": "2026-12-14T15:59:39.748Z",
+ "publishedTS": "2026-12-14T16:04:43.708Z",
  "qSeq": 43,
  "srSeq": 24,
  "prodSeq": {
@@ -129,7 +129,7 @@
     },
     {
      "label": "Sleeve length form crown to cuff in cm",
-     "value": "45.4",
+     "value": "46",
      "value2": ""
     }
    ],
@@ -143,7 +143,7 @@
    "markerMain": "SR0024SAM",
    "markerMesh": "USE CUT STOCK",
    "markerLen": "1.27",
-   "layQty": "2",
+   "layQty": "1",
    "hasMesh": true,
    "meshLen": "1.12",
    "meshLay": "11",
@@ -171,7 +171,7 @@
    "ladies": false,
    "mtc": false,
    "size": "42",
-   "savedAt": "2026-12-14T15:57:39.515Z",
+   "savedAt": "2026-12-14T16:02:29.339Z",
    "threadOwn": false,
    "weightG": "",
    "commodity": "6203 33 1000",
