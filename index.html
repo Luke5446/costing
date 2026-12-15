@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tibard Costing Calculator</title>
+<!-- Changelog: 2026-12-15 — pasted trim / fabric price-list lines whose code contains spaces (a description typed in the code column) are dropped on load; they only ever produced £0 lines on quotes. -->
+<!-- Changelog: 2026-12-15 — fabric / trim code lookup: a dropdown pick or typed value that starts with a Sage code (e.g. a pasted list line "CO2218940/66- MALVERLEYS ...") now resolves to that code and its built-in price, and the code box is tidied to the Sage code. -->
 <!-- Changelog: 2026-12-15 — Trim Master List 13 check: 7 trim codes added to the built-in Sage trim list (non-tangle tape tie, long ring snap, matt white P3536 button, 5mm anorak cords, 6in nylon zips); FUS1256 interlining updated to £3.36/m (PO 677908). -->
 <!-- Changelog: 2026-12-15 — CO2218940/66 (Malverleys honey gold / warm cream printed stripe cotton, £13.05/m) added to the built-in fabric list (FABCOSTS). -->
 <!-- Changelog: 2026-12-15 — CMP-THR-EP80-01472-940 (Coats Epic 80's honey gold thread, Malverleys stripe) added to the built-in Sage trim list. -->
@@ -918,6 +920,10 @@ function pcIsFamilyRec(s){ return !!(s.isProduct && pcFamilyOf(s)==='stock' && /
 function pcNormalize(d){                 // shared by initial load and Restore — older data pre-dates the quote stage
   d.srSeq=d.srSeq||0; d.qSeq=d.qSeq||0; d.prodSeq=d.prodSeq||{}; d.chgSeq=d.chgSeq||0;
   d.srs=Array.isArray(d.srs)?d.srs:[]; d.trimsList=Array.isArray(d.trimsList)?d.trimsList:[]; d.fabricsList=Array.isArray(d.fabricsList)?d.fabricsList:[];
+  /* a pasted price-list line whose "code" has spaces is a description typed in the code column
+     (never a Sage code): it can only put a priceless line on a quote, so it is dropped */
+  var pcBadCode=function(x){ return /\s/.test(String((x&&x.code)||'').trim()); };
+  d.trimsList=d.trimsList.filter(function(x){ return !pcBadCode(x); }); d.fabricsList=d.fabricsList.filter(function(x){ return !pcBadCode(x); });
   d.srs.forEach(function(s){
     if(s.chgRef===undefined) s.chgRef='';
     /* a change saved before C-numbers existed had no key at all, so it never left this PC */
@@ -1250,7 +1256,17 @@ function pcFabricLookup(code){
   if(fhit) return fhit;
   if(typeof COSTDATA!=='undefined' && COSTDATA.fabrics)
     for(var j=0;j<COSTDATA.fabrics.length;j++) if(String(COSTDATA.fabrics[j][0]).toUpperCase()===code) return {code:COSTDATA.fabrics[j][0], name:COSTDATA.fabrics[j][1], cost:null};
+  /* a pasted list line whose "code" is really "CODE- description" (picked from the dropdown):
+     fall back to the Sage code it starts with, so the price still comes through */
+  var pre=pcCodePrefix(code, typeof FABCOSTS!=='undefined'?FABCOSTS:[]);
+  if(pre) return pcFabricLookup(pre);
   return null;
+}
+function pcCodePrefix(code, list){
+  var best='';
+  for(var i=0;i<list.length;i++){ var k=String(list[i][0]||'').toUpperCase();
+    if(k && k.length>best.length && code.length>k.length && code.indexOf(k)===0 && !/[A-Z0-9]/.test(code.charAt(k.length))) best=list[i][0]; }
+  return best;
 }
 function pcTrimLookup(code){
   code=(code||'').trim().toUpperCase();
@@ -1263,7 +1279,10 @@ function pcTrimLookup(code){
       /* uploaded list wins where it has data; blanks fall back to the built-in Sage list */
       return {code:hit.code||b.code, name:hit.name||b.name, cost:(pcNum(hit.cost)>0?hit.cost:b.cost), unit:hit.unit, supplier:hit.supplier};
     }
-  return hit;
+  if(hit) return hit;
+  var pre=pcCodePrefix(code, typeof TRIMCOSTS!=='undefined'?TRIMCOSTS:[]);
+  if(pre) return pcTrimLookup(pre);
+  return null;
 }
 
 /* ── nav / mode ── */
@@ -1537,6 +1556,7 @@ function pcReadRows(id){
    edits made to saved quotes survive reopening. */
 function pcFabFill(inp,user){
   var f=pcFabricLookup(inp.value); if(!f) return;
+  if(user && f.code && String(f.code).toUpperCase()!==inp.value.trim().toUpperCase()) inp.value=f.code;
   var tr=inp.closest('tr');
   var nameIn=tr.querySelector('input[data-k=name]');
   if(nameIn && (user||!nameIn.value)) nameIn.value=f.name||'';
@@ -1547,6 +1567,7 @@ function pcFabFill(inp,user){
 }
 function pcTrimFill(inp,user){
   var t=pcTrimLookup(inp.value); if(!t) return;
+  if(user && t.code && String(t.code).toUpperCase()!==inp.value.trim().toUpperCase()) inp.value=t.code;
   var tr=inp.closest('tr');
   var dIn=tr.querySelector('input[data-k=desc]'); if(dIn && (user||!dIn.value)) dIn.value=t.name||'';
   var cIn=tr.querySelector('input[data-k=cost]');
