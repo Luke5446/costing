@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-15",
- "publishedTS": "2026-12-15T15:15:30.928Z",
+ "publishedTS": "2026-12-15T15:26:07.954Z",
  "qSeq": 44,
  "srSeq": 25,
  "prodSeq": {
@@ -9988,43 +9988,6 @@
    "quoteShowOH": false
   }
  ],
- "trimsList": [
-  {
-   "code": "Thread — Coats Epic 80's Honey Gold 01472",
-   "name": "Thread",
-   "cost": 1,
-   "unit": "1",
-   "supplier": ""
-  },
-  {
-   "code": "Bronze large studs male part set to apron female part set to leather (use markers)",
-   "name": "Studs",
-   "cost": 2,
-   "unit": "2",
-   "supplier": "0100137 DRK 9B STUD XL7(NL)"
-  },
-  {
-   "code": "Bronze large studs post part set to apron female part set to leather (use markers)",
-   "name": "post",
-   "cost": 0,
-   "unit": "",
-   "supplier": "0100134 DRN POST XL7"
-  }
- ],
- "fabricsList": [
-  {
-   "code": "CO2218940/66- MALVERLEYS STRIPE HONEY GOLD/WARM CREAM BASE 2218 OPTIC 1.48M WIDTH",
-   "name": "- MANCHESTER MANUFACTURING 13.05/M",
-   "cost": 0,
-   "unit": "",
-   "supplier": ""
-  },
-  {
-   "code": "Malverleys Honey Gold/ Warm Cream printed stripe- 100% cotton Base fabric 2218 optic - 1.48m printed width -",
-   "name": "Price for 45m+ is £13.05/m",
-   "cost": 0,
-   "unit": "",
-   "supplier": ""
-  }
- ]
+ "trimsList": [],
+ "fabricsList": []
 }

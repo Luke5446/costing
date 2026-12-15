@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tibard Costing Calculator</title>
+<!-- Changelog: 2026-12-15 — pasted trim / fabric price-list lines whose code contains spaces (a description typed in the code column) are dropped on load; they only ever produced £0 lines on quotes. -->
 <!-- Changelog: 2026-12-15 — fabric / trim code lookup: a dropdown pick or typed value that starts with a Sage code (e.g. a pasted list line "CO2218940/66- MALVERLEYS ...") now resolves to that code and its built-in price, and the code box is tidied to the Sage code. -->
 <!-- Changelog: 2026-12-15 — Trim Master List 13 check: 7 trim codes added to the built-in Sage trim list (non-tangle tape tie, long ring snap, matt white P3536 button, 5mm anorak cords, 6in nylon zips); FUS1256 interlining updated to £3.36/m (PO 677908). -->
 <!-- Changelog: 2026-12-15 — CO2218940/66 (Malverleys honey gold / warm cream printed stripe cotton, £13.05/m) added to the built-in fabric list (FABCOSTS). -->
@@ -919,6 +920,10 @@ function pcIsFamilyRec(s){ return !!(s.isProduct && pcFamilyOf(s)==='stock' && /
 function pcNormalize(d){                 // shared by initial load and Restore — older data pre-dates the quote stage
   d.srSeq=d.srSeq||0; d.qSeq=d.qSeq||0; d.prodSeq=d.prodSeq||{}; d.chgSeq=d.chgSeq||0;
   d.srs=Array.isArray(d.srs)?d.srs:[]; d.trimsList=Array.isArray(d.trimsList)?d.trimsList:[]; d.fabricsList=Array.isArray(d.fabricsList)?d.fabricsList:[];
+  /* a pasted price-list line whose "code" has spaces is a description typed in the code column
+     (never a Sage code): it can only put a priceless line on a quote, so it is dropped */
+  var pcBadCode=function(x){ return /\s/.test(String((x&&x.code)||'').trim()); };
+  d.trimsList=d.trimsList.filter(function(x){ return !pcBadCode(x); }); d.fabricsList=d.fabricsList.filter(function(x){ return !pcBadCode(x); });
   d.srs.forEach(function(s){
     if(s.chgRef===undefined) s.chgRef='';
     /* a change saved before C-numbers existed had no key at all, so it never left this PC */
