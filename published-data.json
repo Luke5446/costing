@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-17",
- "publishedTS": "2026-12-17T11:40:39.000Z",
+ "publishedTS": "2026-12-17T14:11:48.432Z",
  "qSeq": 44,
  "srSeq": 25,
  "prodSeq": {
@@ -106,7 +106,9 @@
    "chgRef": "C0023",
    "salePrice": "10.10",
    "commodity": "6203 43 1100",
-   "weightG": ""
+   "weightG": "",
+   "srRaisedAt": "",
+   "sampleApprovedAt": ""
   },
   {
    "quoteRef": "",
@@ -199,7 +201,9 @@
    "chgRef": "C0022",
    "salePrice": "10.10",
    "commodity": "6203 43 1100",
-   "weightG": ""
+   "weightG": "",
+   "srRaisedAt": "",
+   "sampleApprovedAt": ""
   },
   {
    "quoteRef": "",
