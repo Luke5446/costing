@@ -1,6 +1,6 @@
 {
- "publishedAt": "2026-12-16",
- "publishedTS": "2026-12-16T16:22:33.280Z",
+ "publishedAt": "2026-12-17",
+ "publishedTS": "2026-12-17T10:50:11.454Z",
  "qSeq": 44,
  "srSeq": 25,
  "prodSeq": {
@@ -23,16 +23,16 @@
    "due": "2026-12-16",
    "customer": "Clean Linen",
    "garment": "Chef trousers",
-   "desc": "Chef trousers — Clean Linen — BLACK ELASTICATED/DRAWSTRING CHEFS TROUSERS SZ MEIDUM  (30-32) CUT DOWN TO 29” SHORT LEG LENGTH",
+   "desc": "Chef trousers — BLACK ELASTICATED/DRAWSTRING CHEFS TROUSERS SZ MEDIUM  (30-32) CUT DOWN TO 29” SHORT LEG LENGTH",
    "brandType": "None",
    "brandPlace": "",
    "fabrics": [],
    "trims": [
     {
-     "code": "BULKCT3082MM033",
-     "desc": "",
+     "code": "CT3082MM03",
+     "desc": "BLACK CHEFS ELASTICATED DRAWSTRING TROUSERS SZ MED (30-32in) (Clockwork stock garment, Sage standard cost)",
      "qty": "1",
-     "cost": "3.45048"
+     "cost": "3.4251"
     },
     {
      "code": "CMP-THR-EP80-09700-03",
@@ -82,8 +82,8 @@
    "quotePrintedAt": "",
    "printed": false,
    "printedAt": "",
-   "productCode": null,
-   "convertedAt": "",
+   "productCode": "CT0001M",
+   "convertedAt": "2026-12-17",
    "copiedFrom": "CT0001",
    "version": 1,
    "history": [],
@@ -91,7 +91,7 @@
    "ladies": false,
    "mtc": false,
    "size": "M",
-   "savedAt": "2026-12-16T16:20:33.209Z",
+   "savedAt": "2026-12-17T10:48:10.433Z",
    "threadOwn": true,
    "isProduct": true,
    "family": "special",
@@ -102,8 +102,13 @@
    "prodCodeDraft": "CT0001M",
    "chgRef": "C0021",
    "weightG": "",
-   "commodity": "",
-   "salePrice": ""
+   "commodity": "6203 43 1100",
+   "salePrice": "",
+   "logoImg": "",
+   "placeImg": "",
+   "logo2Img": "",
+   "srRaisedAt": "",
+   "sampleApprovedAt": ""
   },
   {
    "quoteRef": "Q0044",
