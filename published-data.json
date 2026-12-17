@@ -1,6 +1,6 @@
 {
  "publishedAt": "2026-12-17",
- "publishedTS": "2026-12-17T10:50:11.454Z",
+ "publishedTS": "2026-12-17T10:55:48.299Z",
  "qSeq": 44,
  "srSeq": 25,
  "prodSeq": {
@@ -13,7 +13,7 @@
   "OHAP": 1,
   "APB": 1
  },
- "chgSeq": 21,
+ "chgSeq": 22,
  "srs": [
   {
    "quoteRef": "",
@@ -91,7 +91,7 @@
    "ladies": false,
    "mtc": false,
    "size": "M",
-   "savedAt": "2026-12-17T10:48:10.433Z",
+   "savedAt": "2026-12-17T10:51:43.290Z",
    "threadOwn": true,
    "isProduct": true,
    "family": "special",
@@ -103,7 +103,7 @@
    "chgRef": "C0021",
    "weightG": "",
    "commodity": "6203 43 1100",
-   "salePrice": "",
+   "salePrice": "10.10",
    "logoImg": "",
    "placeImg": "",
    "logo2Img": "",
